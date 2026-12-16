@@ -105,12 +105,12 @@
   <h2>About $20 a car. Less as you grow.</h2>
   <p class="lead">One price for the whole store. Every photo of the car is included, with room for redos.</p>
   <div class="plans">
-    <article class="plan"><h3>Dealership</h3><p class="price"><b>$299</b> a month</p>
+    <article class="plan"><h3>Pro</h3><p class="price"><b>$299</b> a month</p>
       <ul><li><b>15 cars</b> a month included</li><li><b>$1.75</b> for each car after that</li><li>Studio backgrounds, inside and out</li><li>Logins for your whole team</li></ul>
-      <a class="btn" href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20Dealership%20plan">Ask about Dealership</a></article>
-    <article class="plan"><h3>Large dealership</h3><p class="price"><b>$499</b> a month</p>
+      <a class="btn" href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20Pro%20plan">Ask about Pro</a></article>
+    <article class="plan"><h3>Max</h3><p class="price"><b>$499</b> a month</p>
       <ul><li><b>25 cars</b> a month included</li><li><b>$1.75</b> for each car after that</li><li>Studio backgrounds, inside and out</li><li>Logins for your whole team</li></ul>
-      <a class="btn" href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20Large%20dealership%20plan">Ask about Large dealership</a></article>
+      <a class="btn" href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20Max%20plan">Ask about Max</a></article>
   </div>
   <form class="calc" id="calc" hidden>
     <div><label for="cars">Cars you list in a month</label><div class="range"><input id="cars" type="range" min="5" max="200" step="5" value="60"><output for="cars" id="carsout">60</output></div>
@@ -156,7 +156,7 @@ document.querySelectorAll('.compare input').forEach(function(i){i.addEventListen
 })();
 (function(){ // the price for a month
   var $=function(i){return document.getElementById(i)},f=$('calc');f.hidden=false;
-  var plans=[['Dealership',299,15,1.75],['Large dealership',499,25,1.75]];
+  var plans=[['Pro',299,15,1.75],['Max',499,25,1.75]];
   var money=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
   function go(){
     var n=+$('cars').value,best=plans.map(function(p){return{name:p[0],total:p[1]+Math.max(0,n-p[2])*p[3]}}).sort(function(a,b){return a.total-b.total})[0];

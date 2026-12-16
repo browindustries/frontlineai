@@ -106,10 +106,10 @@
   <p class="lead">One price for the whole store. Every photo of the car is included, with room for redos.</p>
   <div class="plans">
     <article class="plan"><h3>Dealership</h3><p class="price"><b>$299</b> a month</p>
-      <ul><li><b>15 cars</b> a month included</li><li><b>$7.99</b> for each car after that</li><li>Studio backgrounds, inside and out</li><li>Logins for your whole team</li></ul>
+      <ul><li><b>15 cars</b> a month included</li><li><b>$1.75</b> for each car after that</li><li>Studio backgrounds, inside and out</li><li>Logins for your whole team</li></ul>
       <a class="btn" href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20Dealership%20plan">Ask about Dealership</a></article>
     <article class="plan"><h3>Large dealership</h3><p class="price"><b>$499</b> a month</p>
-      <ul><li><b>25 cars</b> a month included</li><li><b>$5.99</b> for each car after that</li><li>Studio backgrounds, inside and out</li><li>Logins for your whole team</li></ul>
+      <ul><li><b>25 cars</b> a month included</li><li><b>$1.75</b> for each car after that</li><li>Studio backgrounds, inside and out</li><li>Logins for your whole team</li></ul>
       <a class="btn" href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20Large%20dealership%20plan">Ask about Large dealership</a></article>
   </div>
   <form class="calc" id="calc" hidden>
@@ -124,10 +124,11 @@
   <h2>Questions</h2>
   <div class="faq">
     <details><summary>Does AI change the car?</summary><p>The car itself comes from your photo and isn't redrawn. AI swaps the background, adds the shadow and cleans up what's reflected in the door mirrors. It can still get an edge or a window wrong, which is why you approve every photo before it's used.</p></details>
-    <details><summary>What if we go over our cars?</summary><p>Each extra car is $7.99, or $5.99 on the Large dealership plan, and goes on your next bill. You can turn extra cars off and stop at the number you paid for.</p></details>
+    <details><summary>What if we go over our cars?</summary><p>Each extra car is $1.75 and goes on your next bill. You can turn extra cars off and stop at the number you paid for.</p></details>
     <details><summary>Is there a contract?</summary><p>No. Pay by the month and cancel any time. You keep the month you paid for.</p></details>
     <details><summary>What do my staff need?</summary><p>An iPhone with iOS 18 or later. No lights, backdrop or turntable.</p></details>
-    <details><summary>Where do the photos go?</summary><p>They stay on the iPhone unless you put the car in the studio. Then they're sent through our server to OpenAI to swap the background. The app asks for permission first.</p></details>
+    <details><summary>Can we use our own OpenAI key?</summary><p>Yes. Turn it on in the app's Settings. OpenAI bills you for those cars, about $1 to $1.50 each, and they don't count toward your plan. You still need a plan to use the app.</p></details>
+    <details><summary>Where do the photos go?</summary><p>They stay on the iPhone unless you put the car in the studio. Then they're sent through our server to OpenAI to swap the background, or straight to OpenAI if you use your own key. The app asks for permission first.</p></details>
     <details><summary>When can we use it?</summary><p>It's in beta now. Email us and we'll let you know when your store can start.</p></details>
   </div>
 </div></section>
@@ -155,7 +156,7 @@ document.querySelectorAll('.compare input').forEach(function(i){i.addEventListen
 })();
 (function(){ // the price for a month
   var $=function(i){return document.getElementById(i)},f=$('calc');f.hidden=false;
-  var plans=[['Dealership',299,15,7.99],['Large dealership',499,25,5.99]];
+  var plans=[['Dealership',299,15,1.75],['Large dealership',499,25,1.75]];
   var money=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
   function go(){
     var n=+$('cars').value,best=plans.map(function(p){return{name:p[0],total:p[1]+Math.max(0,n-p[2])*p[3]}}).sort(function(a,b){return a.total-b.total})[0];

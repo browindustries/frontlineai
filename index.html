@@ -109,7 +109,7 @@
       <ul><li><b>15 cars</b> a month included</li><li><b>$1.75</b> for each car after that</li><li>Studio backgrounds, inside and out</li><li>Logins for your whole team</li></ul>
       <a class="btn" href="account.html?new">Sign up your store</a></article>
     <article class="plan"><h3>Max</h3><p class="price"><b>$499</b> a month</p>
-      <ul><li><b>25 cars</b> a month included</li><li><b>$1.75</b> for each car after that</li><li>Studio backgrounds, inside and out</li><li>Logins for your whole team</li></ul>
+      <ul><li><b>130 cars</b> a month included</li><li><b>$1.75</b> for each car after that</li><li>Studio backgrounds, inside and out</li><li>Logins for your whole team</li></ul>
       <a class="btn" href="account.html?new">Sign up your store</a></article>
   </div>
   <ol class="list start"><li><b>Sign up here</b><span>Pick a plan and add your team's emails.</span></li><li><b>Download the app</b><span>Frontline AI, on any iPhone with iOS 18 or later.</span></li><li><b>Sign in and shoot</b><span>Everyone on your team uses their own login.</span></li></ol>
@@ -157,7 +157,7 @@ document.querySelectorAll('.compare input').forEach(function(i){i.addEventListen
 })();
 (function(){ // the price for a month
   var $=function(i){return document.getElementById(i)},f=$('calc');f.hidden=false;
-  var plans=[['Pro',299,15,1.75],['Max',499,25,1.75]];
+  var plans=[['Pro',299,15,1.75],['Max',499,130,1.75]];
   var money=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
   function go(){
     var n=+$('cars').value,best=plans.map(function(p){return{name:p[0],total:p[1]+Math.max(0,n-p[2])*p[3]}}).sort(function(a,b){return a.total-b.total})[0];

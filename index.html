@@ -117,15 +117,15 @@
   <h2>One price for the whole store.</h2>
   <p class="lead">Every photo of the car is included, with room for redos.</p>
   <div class="plans">
-    <article class="plan"><h3>Pro</h3><p class="price"><b>$299</b> a month</p>
-      <ul><li><b>15 cars</b> a month included</li><li><b>$1.75</b> for each car after that</li><li>Studio backgrounds, inside and out</li><li>Logins for your whole team</li></ul>
+    <article class="plan"><h3>Pro</h3><p class="price"><b>$249</b> a month</p>
+      <ul><li><b>50 cars</b> a month included</li><li><b>$5</b> for each car after that</li><li>Studio backgrounds, inside and out</li><li>Logins for your whole team</li></ul>
       <a class="btn" href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20Pro%20plan">Ask about Pro</a></article>
-    <article class="plan"><h3>Max</h3><p class="price"><b>$499</b> a month</p>
-      <ul><li><b>130 cars</b> a month included</li><li><b>$1.75</b> for each car after that</li><li>Studio backgrounds, inside and out</li><li>Logins for your whole team</li></ul>
+    <article class="plan"><h3>Max</h3><p class="price"><b>$599</b> a month</p>
+      <ul><li><b>175 cars</b> a month included</li><li><b>$3.50</b> for each car after that</li><li>Studio backgrounds, inside and out</li><li>Logins for your whole team</li></ul>
       <a class="btn" href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20Max%20plan">Ask about Max</a></article>
   </div>
   <form class="calc" id="calc" hidden>
-    <div><label for="cars">Cars you list in a month</label><div class="range"><input id="cars" type="range" min="5" max="200" step="5" value="60"><output for="cars" id="carsout">60</output></div></div>
+    <div><label for="cars">Cars you list in a month</label><div class="range"><input id="cars" type="range" min="5" max="300" step="5" value="60"><output for="cars" id="carsout">60</output></div></div>
     <div class="answer" aria-live="polite"><p id="plan"></p><p class="price"><b id="total"></b> a month</p></div>
   </form>
   <p class="fine">Planned launch pricing in US dollars, before tax. One car is one VIN put in the studio. Going over is up to you: a manager can turn extra cars off.</p>
@@ -135,7 +135,7 @@
   <h2>Questions</h2>
   <div class="faq">
     <details><summary>Does AI change the car?</summary><p>The car itself comes from your photo and isn't redrawn. AI swaps the background, adds the shadow and cleans up what's reflected in the door mirrors. It can still get an edge or a window wrong, which is why you approve every photo before it's used.</p></details>
-    <details><summary>What if we go over our cars?</summary><p>Each extra car is $1.75 and goes on your next bill. You can turn extra cars off and stop at the number you paid for.</p></details>
+    <details><summary>What if we go over our cars?</summary><p>Each extra car is $5 on Pro and $3.50 on Max, and goes on your next bill. You can turn extra cars off and stop at the number you paid for.</p></details>
     <details><summary>Is there a contract?</summary><p>No. Pay by the month and cancel any time. You keep the month you paid for.</p></details>
     <details><summary>Which studios can we use?</summary><p>Light, Dark and Turntable. Pick one in the app's Settings and every new car goes in it. A car stays in the studio it was made in, so a listing always matches.</p></details>
     <details><summary>What do my staff need?</summary><p>An iPhone with iOS 18 or later. No lights, backdrop or turntable.</p></details>
@@ -175,10 +175,10 @@ document.querySelectorAll('.compare input').forEach(function(i){i.addEventListen
 })();
 (function(){ // the price for a month
   var $=function(i){return document.getElementById(i)},f=$('calc');f.hidden=false;
-  var plans=[['Pro',299,15,1.75],['Max',499,130,1.75]];
+  var plans=[['Pro',249,50,5],['Max',599,175,3.5]];
   var money=function(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})};
   function go(){
-    var n=+$('cars').value,best=plans.map(function(p){return{name:p[0],total:p[1]+Math.max(0,n-p[2])*p[3]}}).sort(function(a,b){return a.total-b.total})[0];
+    var n=+$('cars').value,best=plans.map(function(p){return{name:p[0],total:p[1]+Math.max(0,n-p[2])*p[3],cars:p[2]}}).sort(function(a,b){return a.total-b.total||b.cars-a.cars})[0];
     $('carsout').textContent=n;$('plan').textContent=best.name+' plan';$('total').textContent=money(Math.round(best.total));
   }
   f.addEventListener('input',go);f.addEventListener('submit',function(e){e.preventDefault()});go();

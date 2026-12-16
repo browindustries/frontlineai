@@ -100,5 +100,6 @@ footer{background:var(--well);padding:36px 0 48px;font-size:14px;color:var(--ste
  .step,.step.flip,.step.wide,.split,.plans,.trio,.calc{grid-template-columns:minmax(0,1fr)}
  .step .phone:not(.land){max-width:270px;margin-inline:auto}.step .phone{order:2!important}
 }
-@media(max-width:560px){.switch button{padding:0 10px;font-size:15px;white-space:nowrap}.how{grid-template-columns:1fr}.how li:after{content:none!important}.set{gap:8px}.swap{border-radius:10px}.switch{display:flex}.switch button{flex:1}}
+@media(max-width:560px){.switch button{padding:0 9px;font-size:14px;white-space:nowrap}.how{grid-template-columns:1fr}.how li:after{content:none!important}.set{gap:8px}.swap{border-radius:10px}.switch{display:flex}.switch button{flex:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.swap .lot{transition:none}}
+@media(max-width:380px){h1{font-size:52px}}

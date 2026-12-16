@@ -22,7 +22,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap">
   <a href="#main" aria-label="Frontline AI, top of page"><img src="img/lockup-dark.svg" alt="Frontline AI" class="logo"></a>
-  <nav aria-label="Main"><a href="#car">See a car</a><a href="#how">How it works</a><a href="#vauto">vAuto</a><a href="#pricing">Pricing</a></nav>
+  <nav aria-label="Main"><a href="#car">See a car</a><a href="#how">How it works</a><a href="#inside">Studio</a><a href="#vauto">vAuto</a><a href="#pricing">Pricing</a></nav>
   <a class="link in" href="account.html">Sign in</a><a class="btn small" href="account.html?new">Sign up</a>
 </div></header>
 
@@ -35,23 +35,24 @@
     <p class="fine">Coming soon to iPhone. In beta now.</p>
   </div>
   <figure class="compare big" style="--p:50%">
-    <img src="img/hero-studio.webp" width="1600" height="1200" alt="The same gray Nissan Rogue in a clean studio">
+    <img id="herostudio" src="img/hero-light.webp" width="1600" height="1200" alt="The same gray Nissan Rogue in a clean studio">
     <img class="lot" src="img/hero-lot.webp" width="1600" height="1200" alt="A gray Nissan Rogue photographed in a snowy parking lot">
-    <span class="tag left">Shot on the lot</span><span class="tag right">Frontline Studio</span>
+    <span class="tag left">Shot on the lot</span><span class="tag right" id="heroname">Light studio</span>
     <span class="line" aria-hidden="true"><b></b></span>
     <input type="range" min="0" max="100" value="50" aria-label="Slide to compare the lot photo with the studio photo">
   </figure>
+  <div class="switch studios" role="group" aria-label="Pick a studio for the photo above"><button type="button" data-hero="light" aria-pressed="true">Light</button><button type="button" data-hero="dark" aria-pressed="false">Dark</button><button type="button" data-hero="turntable" aria-pressed="false">Turntable</button></div>
 </div></section>
 
 <section id="car" class="pad dark"><div class="wrap">
   <div class="split low"><h2>One car. One walk around it.</h2>
-    <div><p class="lead">A used Rogue on a wet, gray day, shot with an iPhone. Same car, same photos, better spot.</p>
-      <div class="switch" role="group" aria-label="Show the photos"><button type="button" data-show="lot" aria-pressed="false">On the lot</button><button type="button" data-show="studio" aria-pressed="true">In the studio</button></div></div></div>
+    <div><p class="lead">A used Rogue on a wet, gray day, shot with an iPhone. Same car, same photos, three studios to pick from.</p>
+      <div class="switch" role="group" aria-label="Show the photos"><button type="button" data-show="lot" aria-pressed="false">On the lot</button><button type="button" data-show="light" aria-pressed="true">Light</button><button type="button" data-show="dark" aria-pressed="false">Dark</button><button type="button" data-show="turntable" aria-pressed="false">Turntable</button></div></div></div>
   <div class="set" id="set">
-    <figure class="swap"><img loading="lazy" src="img/angle-studio.webp" width="1200" height="900" alt="Front of the Rogue in the studio"><img loading="lazy" class="lot" src="img/angle-lot.webp" width="1200" height="900" alt="Front of the Rogue in a parking lot"></figure>
-    <figure class="swap"><img loading="lazy" src="img/rear-left-studio.webp" width="1200" height="900" alt="Rear driver side angle in the studio"><img loading="lazy" class="lot" src="img/rear-left-lot.webp" width="1200" height="900" alt="The same angle in the parking lot"></figure>
-    <figure class="swap"><img loading="lazy" src="img/rear-right-studio.webp" width="1200" height="900" alt="Rear passenger side angle in the studio"><img loading="lazy" class="lot" src="img/rear-right-lot.webp" width="1200" height="900" alt="The same angle in the parking lot"></figure>
-    <figure class="swap"><img loading="lazy" src="img/rear-studio.webp" width="1200" height="900" alt="Rear of the Rogue in the studio with its plate covered"><img loading="lazy" class="lot" src="img/rear-lot.webp" width="1200" height="900" alt="Rear of the Rogue in the parking lot"></figure>
+    <figure class="swap"><img loading="lazy" class="studio" src="img/angle-light.webp" width="1200" height="900" alt="Front passenger side angle in the studio"><img loading="lazy" class="lot" src="img/angle-lot.webp" width="1200" height="900" alt="The same photo in the parking lot"></figure>
+    <figure class="swap"><img loading="lazy" class="studio" src="img/rear-left-light.webp" width="1200" height="900" alt="Rear driver side angle in the studio"><img loading="lazy" class="lot" src="img/rear-left-lot.webp" width="1200" height="900" alt="The same photo in the parking lot"></figure>
+    <figure class="swap"><img loading="lazy" class="studio" src="img/rear-right-light.webp" width="1200" height="900" alt="Rear passenger side angle in the studio"><img loading="lazy" class="lot" src="img/rear-right-lot.webp" width="1200" height="900" alt="The same photo in the parking lot"></figure>
+    <figure class="swap"><img loading="lazy" class="studio" src="img/rear-light.webp" width="1200" height="900" alt="Rear of the Rogue in the studio"><img loading="lazy" class="lot" src="img/rear-lot.webp" width="1200" height="900" alt="The same photo in the parking lot"></figure>
   </div>
 </div></section>
 
@@ -60,7 +61,7 @@
   <div class="step wide">
     <div><h3>Anyone can take the shot</h3>
       <p>Scan the VIN and start walking. Each shot shows an outline to match, where to stand and how far back. If the framing is off, the app says so while the car is still in front of you.</p>
-      <ul><li>Up to 44 shots on a used SUV, in the same order every time</li><li>Lighting balanced and glare toned down on every photo</li><li>See what's missing before you walk away</li></ul></div>
+      <ul><li>Up to 47 shots on a used SUV, in the same order every time</li><li>Lighting balanced and glare toned down on every photo</li><li>See what's missing before you walk away</li></ul></div>
     <div class="phone land"><img loading="lazy" src="img/app-camera.webp" width="1500" height="690" alt="The app's camera with a dashed outline over an SUV, a stand map and a distance of 16 feet"></div>
   </div>
   <div class="step">
@@ -84,6 +85,17 @@
     <figure><div class="compare" style="--p:50%"><img loading="lazy" src="img/wheel-studio.webp" width="1000" height="750" alt="Wheel on a studio floor"><img loading="lazy" class="lot" src="img/wheel-lot.webp" width="1000" height="750" alt="The same wheel on parking lot pavement"><span class="line" aria-hidden="true"><b></b></span><input type="range" min="0" max="100" value="50" aria-label="Compare the wheel photo"></div><figcaption>Close-ups</figcaption></figure>
     <figure><div class="compare" style="--p:50%"><img loading="lazy" src="img/roof-studio.webp" width="1000" height="750" alt="Sunroof with the studio above it"><img loading="lazy" class="lot" src="img/roof-lot.webp" width="1000" height="750" alt="The same sunroof with trees and sky above it"><span class="line" aria-hidden="true"><b></b></span><input type="range" min="0" max="100" value="50" aria-label="Compare the sunroof photo"></div><figcaption>Sunroofs and glass</figcaption></figure>
   </div>
+</div></section>
+
+<section id="inside" class="pad"><div class="wrap">
+  <h2>How a lot becomes a studio<i>.</i></h2>
+  <p class="lead">No green screen and no redrawn car. Each studio is a 3D room, built again for every photo from where you stood.</p>
+  <ol class="how">
+    <li><figure><img loading="lazy" src="img/hero-lot.webp" width="1600" height="1200" alt="The Rogue in a parking lot"></figure><b>You take the photo</b><span>The app tells you where to stand.</span></li>
+    <li><figure class="cutout"><img loading="lazy" src="img/how-car.webp" width="1200" height="900" alt="The same Rogue, cut out with nothing around it"></figure><b>The car is lifted out</b><span>On the phone. Not one pixel of it is redrawn.</span></li>
+    <li><figure><img loading="lazy" src="img/how-room.webp" width="1200" height="900" alt="An empty studio, seen from the same height and angle"></figure><b>The room is built to match</b><span>Same height, same angle, so the car looks full size.</span></li>
+    <li><figure><img loading="lazy" src="img/hero-light.webp" width="1600" height="1200" alt="The Rogue in the studio with a shadow under it"></figure><b>Shadows go in</b><span>The plate is covered, and you approve it.</span></li>
+  </ol>
 </div></section>
 
 <section class="yellow pad"><div class="wrap split">
@@ -127,6 +139,7 @@
     <details><summary>Does AI change the car?</summary><p>The car itself comes from your photo and isn't redrawn. AI swaps the background, adds the shadow and cleans up what's reflected in the door mirrors. It can still get an edge or a window wrong, which is why you approve every photo before it's used.</p></details>
     <details><summary>What if we go over our cars?</summary><p>Each extra car is $1.75 and goes on your next bill. You can turn extra cars off and stop at the number you paid for.</p></details>
     <details><summary>Is there a contract?</summary><p>No. Pay by the month and cancel any time. You keep the month you paid for.</p></details>
+    <details><summary>Which studios can we use?</summary><p>Light, Dark and Turntable. Pick one in the app's Settings and every new car goes in it. A car stays in the studio it was made in, so a listing always matches.</p></details>
     <details><summary>What do my staff need?</summary><p>An iPhone with iOS 18 or later. No lights, backdrop or turntable.</p></details>
     <details><summary>Can we use our own OpenAI key?</summary><p>Yes. Turn it on in the app's Settings. OpenAI bills you for those cars, about $1 to $1.50 each, and they don't count toward your plan. You still need a plan to use the app.</p></details>
     <details><summary>Where do the photos go?</summary><p>They stay on the iPhone unless you put the car in the studio. Then they're sent through our server to OpenAI to swap the background, or straight to OpenAI if you use your own key. The app asks for permission first.</p></details>
@@ -146,13 +159,20 @@
 </div></footer>
 <script>
 document.querySelectorAll('.compare input').forEach(function(i){i.addEventListener('input',function(){i.parentNode.style.setProperty('--p',i.value+'%')})});
-(function(){ // the car: lot or studio
-  var set=document.getElementById('set'),b=document.querySelectorAll('[data-show]'),touched=false;
-  function show(w){set.classList.toggle('onlot',w=='lot');b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.show==w)})}
+(function(){ // the hero: pick a studio
+  var img=document.getElementById('herostudio'),name=document.getElementById('heroname'),b=document.querySelectorAll('[data-hero]');
+  b.forEach(function(x){x.addEventListener('click',function(){img.src='img/hero-'+x.dataset.hero+'.webp';name.textContent=x.textContent+' studio';b.forEach(function(y){y.setAttribute('aria-pressed',y==x)})})});
+})();
+(function(){ // the car: lot or a studio
+  var set=document.getElementById('set'),b=document.querySelectorAll('[data-show]'),touched=false,last='light';
+  function show(w){
+    set.classList.toggle('onlot',w=='lot');
+    if(w!='lot'&&w!=last){last=w;set.querySelectorAll('.studio').forEach(function(i){i.src=i.src.replace(/-(light|dark|turntable)\.webp$/,'-'+w+'.webp')})}
+    b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.show==w)})}
   b.forEach(function(x){x.addEventListener('click',function(){touched=true;show(x.dataset.show)})});
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   show('lot');
-  var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){if(!touched)show('studio')},900)}},{threshold:.35});
+  var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){if(!touched)show(last)},900)}},{threshold:.35});
   o.observe(set);
 })();
 (function(){ // the price for a month

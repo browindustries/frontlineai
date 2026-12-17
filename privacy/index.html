@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy Policy | Frontline AI</title>
+<meta name="description" content="What Frontline AI and its website use, who receives it, and your choices.">
+<link rel="canonical" href="https://frontlinestudiousa.com/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy Policy | Frontline AI">
+<meta property="og:description" content="What Frontline AI and its website use, who receives it, and your choices.">
+<meta property="og:url" content="https://frontlinestudiousa.com/privacy/">
+<meta property="og:image" content="https://frontlinestudiousa.com/img/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101216">
+<link rel="icon" href="/img/icon.png">
+<link rel="preload" href="/fonts/barlow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a href="/" aria-label="Frontline AI home"><img src="/img/lockup-dark.svg" alt="Frontline AI" class="logo"></a>
+  <nav aria-label="Main"><a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/support/">Support</a></nav>
+  <a class="link in" href="/account.html">Sign in</a><a class="btn small" href="/account.html?new">Sign up</a>
+</div></header>
+
+<main id="main">
+<section class="pad top"><div class="wrap narrow doc">
+<h1>Frontline AI Privacy Policy</h1>
+<p>Last updated: December 16, 2026</p>
+<p>Frontline AI ("the App") is made by <strong>Brow Industries LLC</strong>, an Indiana limited liability company ("we", "us"). It guides dealership staff through a consistent set of vehicle photos. This policy covers the App and the store account page on our website. It explains what information they use, who receives it, and the choices you have.</p>
+<h2>The short version</h2>
+<ul>
+<li>Your store signs up on our website. We keep its name, its team's email addresses, its plan and the VINs it puts in the studio.</li>
+<li>Your photos and cars stay on your phone unless you put a car in the studio.</li>
+<li>If you do, that car's photos go through our server to OpenAI to redraw whole-car booth photos or edit other shots, after you allow it. If your store uses its own OpenAI key, they go straight to OpenAI instead.</li>
+<li>Photographer review and lighting notes are optional. If enabled for your store and turned on by you, small image copies also go to Anthropic through our server.</li>
+<li>We don't keep your photos. Pictures OpenAI makes for a car are deleted from our server after about a day.</li>
+<li>Each VIN you look up goes to a U.S. government service that returns the year, make and model.</li>
+<li>Stripe takes the payments. We never see a full card number.</li>
+<li>There are no ads, no analytics of how you use the App, and no tracking across other companies' apps or websites.</li>
+<li>We don't sell personal information, and we don't share it for cross-context behavioral advertising.</li>
+</ul>
+<h2>1. What you enter</h2>
+<p>During setup the App asks for your dealership's name, its website, the listing tool you use and, optionally, your name. For each car it stores the VIN, the vehicle details you confirm (year, make, model, trim and similar), an optional stock number and the name of the person who shot it. This is stored on your phone. The only part we receive is the VIN of a car you put in the studio through our server. See section 5.</p>
+<h2>2. Camera and photos</h2>
+<p>The App uses the camera to scan a VIN barcode and to take vehicle photos. Photos are stored inside the App on your phone. The App looks at the camera view and at each photo, on the phone, to check that the vehicle is framed correctly and to adjust lighting and glare. This happens entirely on the device. Studio is the one exception, described in section 5.</p>
+<p>When you tap <em>Save to Photos</em>, the App asks for access to your photo library so it can create an album for the car and add that car's photos in order. It uses that access only to add, order and replace its own photos in those albums. It does not read, copy or upload your other photos. Photos may contain whatever is in front of the camera, such as license plates, people or buildings; where they go after they leave the App is up to you.</p>
+<h2>3. Motion sensors</h2>
+<p>The App reads the phone's motion sensors to show a level line and to tell which way the camera is pointing as you walk around a vehicle. This is used on the phone at that moment and is not stored or sent anywhere.</p>
+<h2>4. VIN lookup</h2>
+<p>When you scan or type a VIN, the App sends that VIN to the vehicle database run by the U.S. National Highway Traffic Safety Administration (NHTSA) to look up the year, make, model and other vehicle details. As with any internet request, NHTSA's servers receive your IP address. The request contains nothing else about you or your dealership. See the <a href="https://www.nhtsa.gov/privacy-policy">NHTSA privacy policy</a>.</p>
+<h2>5. Studio photos (optional)</h2>
+<p>Studio redraws whole-car photos in a booth and can edit backgrounds, shadows, glass and mirrors in other photos. Your phone checks the final booth image for possible plate text and compares lettering locally. These checks can miss identifying details. It runs only when you start it on a car, and the App asks for your permission before the first photo is sent.</p>
+<ul>
+<li><strong>What is sent to OpenAI.</strong> A small copy of the car's photos, to see whether any background shows, and larger copies of the photos that need work. For a booth redraw, OpenAI receives a booth preview and the original photo copy, plus lighting instructions. They show whatever is in the shot, which can include license plates, paperwork or people. Location and camera details are removed first.</li>
+<li><strong>Through our server.</strong> Photos travel through our server, which runs on Google Cloud, and on to OpenAI. The server also receives the VIN, so each car is counted once. It does not store the photos you send. It keeps the pictures OpenAI returns for about a day, in case your phone loses its connection, and then deletes them.</li>
+<li><strong>Optional Photographer review and lighting notes.</strong> In Settings, you can allow Anthropic to suggest lighting adjustments and check Studio photos. When your store supports it, our server forwards small copies of the booth preview, the original and finished pictures, and a set of thumbnails. Lighting notes may go to OpenAI with the booth edit. The phone removes camera metadata and covers detected faces and text. This may miss people or identifying details. The server uses the VIN to verify the store’s access. It does not include the VIN field in the Anthropic request. It keeps review results for about a day. Turn off Photographer review and lighting notes in Settings to stop sending new requests. This feature is unavailable when using your own OpenAI key.</li>
+<li><strong>With your store's own OpenAI key.</strong> Photos go straight from the phone to OpenAI under your store's OpenAI account and its terms. Our server doesn't receive the photos or the VIN for those cars. The key is kept in the phone's secure storage and is sent only to OpenAI. Signing out removes it from the phone.</li>
+</ul>
+<p>OpenAI says it does not use data sent through its API to train its models unless the customer opts in, which we have not done. If your store uses its own key, its own OpenAI settings apply. It may keep that data for up to 30 days to check for abuse, or longer where the law or safety requires it. See <a href="https://developers.openai.com/api/docs/guides/your-data">how OpenAI handles API data</a>.</p>
+<h2>6. Store accounts and payments</h2>
+<ul>
+<li><strong>Your login.</strong> A manager signs the store up and adds staff by email address. Google's sign-in service stores the email address and a protected form of the password, and sends the emails for choosing a password. We never see the password.</li>
+<li><strong>What we keep.</strong> Our server stores the store's name, the email address and role of each person on its team, its plan and billing status, and the VINs it put in the studio. Managers can see everyone on their team. Server logs, which include IP addresses, are kept for about 30 days.</li>
+<li><strong>Payments.</strong> Stores pay on our website through Stripe. Stripe collects the card and billing details. We give Stripe the store's name and the manager's email address, and the VIN of each car billed as an extra. Stripe gives us the plan, payment status, invoices and limited card details, such as the last four digits. Nothing is sold in the App.</li>
+</ul>
+<h2>7. Who receives information</h2>
+<ul>
+<li><strong>Apple</strong>, for app delivery and, if you take part in testing or have chosen to share analytics with developers, TestFlight feedback and crash reports. See the <a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>.</li>
+<li><strong>NHTSA</strong>, which receives each VIN you look up, as described in section 4.</li>
+<li><strong>OpenAI</strong>, which receives photos of cars you put in the studio, as described in section 5. See the <a href="https://openai.com/policies/privacy-policy/">OpenAI Privacy Policy</a>.</li>
+<li><strong>Google Cloud</strong>, which hosts our server and handles sign-in. See the <a href="https://cloud.google.com/terms/cloud-privacy-notice">Google Cloud Privacy Notice</a>.</li>
+<li><strong>Stripe</strong>, which handles payments, as described in section 6. See the <a href="https://stripe.com/privacy">Stripe Privacy Policy</a>.</li>
+<li><strong>Your store's managers</strong>, who can see the team's email addresses and how many cars were used.</li>
+<li><strong>Anthropic</strong> receives small copies for review and lighting notes only if you switch this on and your store supports it.</li>
+<li><strong>Whoever you choose</strong>. Photos you save to your photo library, upload to a listing tool or share go where you send them, under that service's own terms. If you use iCloud Photos, Apple stores them in your own iCloud.</li>
+<li><strong>Authorities or others</strong>, when the law requires it or to protect someone's safety.</li>
+</ul>
+<h2>8. Keeping and deleting</h2>
+<ul>
+<li>Cars and photos stay in the App until you delete the car in the App or delete the App. The App reminds you to delete a car once its photos are saved.</li>
+<li>Photos you have saved to your photo library stay there until you delete them in the Photos app.</li>
+<li>Deleting the App removes the cars, photos and dealership details it stored on that phone. Your sign-in is in the phone's Keychain and can remain there. Sign out first to remove it.</li>
+<li>You can delete your login in the App, under Settings, Store account. That removes your email address from your store and from the sign-in service. If you are the store's only manager, its plan stops renewing.</li>
+<li>We keep a store's account while it has one, and billing records for as long as tax and accounting rules require. Email us to have the store's account deleted.</li>
+</ul>
+<h2>9. Children</h2>
+<p>The App is a business tool for dealership staff. It is not directed to children under 13, and we don't knowingly collect personal information from them.</p>
+<h2>10. Your rights</h2>
+<p>Depending on where you live, you may have rights to access, correct, delete, receive a copy of, or object to the use of your personal information. Most of your information is on your phone, where you control it directly. For what our server holds, email us with any request or question. We won't treat you differently for asking.</p>
+<h2>11. Security</h2>
+<p>What the App stores is protected by your phone's own security, including its passcode and encryption. Everything the App sends goes over an encrypted connection. No system is perfectly secure.</p>
+<h2>12. Changes to this policy</h2>
+<p>If we change this policy, for example because a later version of the App adds a feature that uses information differently, we'll post the new version here and update the date above.</p>
+<h2>13. Contact</h2>
+<p>Brow Industries LLC<br />
+429 E Dupont Rd, Unit #2135, Fort Wayne, IN 46825<br />
+<a href="mailto:abrow@onvergehq.com">abrow@onvergehq.com</a></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <nav class="foot" aria-label="More"><a href="/how-it-works/">How it works</a><a href="/pricing/">Pricing</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://browindustries.github.io/">Brow Industries</a></nav>
+  <p>© 2026 Brow Industries LLC · <a href="mailto:abrow@onvergehq.com">abrow@onvergehq.com</a></p>
+  <p>vAuto and Provision are trademarks of Cox Automotive. Frontline AI is not affiliated with or endorsed by Cox Automotive, Nissan, General Motors or OpenAI. Studio photos on this site were made with Frontline AI from photos taken on a real lot.</p>
+</div></footer>
+</body>
+</html>

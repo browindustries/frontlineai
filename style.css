@@ -120,3 +120,15 @@ footer{background:var(--well);padding:36px 0 48px;font-size:14px;color:var(--ste
 @media(max-width:380px){h1{font-size:52px}}
 .google{min-height:44px;display:flex;justify-content:center;margin:4px 0}
 .or{text-align:center;color:var(--steel);font-size:14px;margin:2px 0 6px}
+/* pages */
+.top{padding-top:clamp(40px,6vw,76px)}.top h1{font-size:clamp(46px,7vw,84px)}
+.bar nav a[aria-current=page]{color:var(--snow)}
+.more{margin-top:28px}.more a{color:var(--signal);font-weight:600}
+.booth{position:relative;margin:0;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.booth>img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.inset{position:absolute;left:18px;bottom:18px;width:min(30%,300px);margin:0;border-radius:12px;overflow:hidden;border:3px solid var(--snow);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.inset img{width:100%;aspect-ratio:887/768;object-fit:cover}
+.inset figcaption{position:absolute;left:8px;bottom:8px;background:var(--ink);padding:4px 10px;border-radius:7px;font-size:13px;font-weight:600}
+.doc h1{margin-bottom:12px}.doc h2{font-size:clamp(26px,3vw,34px);margin-top:44px}.doc h3{margin-top:26px}.doc p,.doc ul,.doc ol{margin-top:14px;color:var(--snow)}.doc ul,.doc ol{padding-left:1.3em}.doc li+li{margin-top:6px}.doc a{color:var(--signal)}.doc .lead{color:var(--steel)}
+footer .foot{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:18px}footer a{color:var(--snow)}
+@media(max-width:560px){.inset{left:10px;bottom:10px;border-width:2px}.inset figcaption{font-size:11px;padding:3px 7px}}

@@ -118,3 +118,5 @@ footer{background:var(--well);padding:36px 0 48px;font-size:14px;color:var(--ste
 .in{text-decoration:none;white-space:nowrap}
 @media(max-width:820px){.list.start{grid-template-columns:1fr}.bar .in{margin-left:auto}.bar .in+.btn{margin-left:0}.bar .wrap{gap:18px}}
 @media(max-width:380px){h1{font-size:52px}}
+.google{min-height:44px;display:flex;justify-content:center;margin:4px 0}
+.or{text-align:center;color:var(--steel);font-size:14px;margin:2px 0 6px}

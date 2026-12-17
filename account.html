@@ -9,7 +9,8 @@
 <meta name="theme-color" content="#101216">
 <link rel="icon" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
-<script>var KEY="AIzaSyCT6S5vLQCe_JRPLjS_LLegc9O0Xne-vX4",API=/^(localhost|127\.)/.test(location.hostname)?"http://127.0.0.1:8792":"https://studio-234455723503.us-central1.run.app"</script>
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script>var GOOGLE="",KEY="AIzaSyCT6S5vLQCe_JRPLjS_LLegc9O0Xne-vX4",API=/^(localhost|127\.)/.test(location.hostname)?"http://127.0.0.1:8792":"https://studio-234455723503.us-central1.run.app"</script>
 </head>
 <body class="account">
 <header class="bar"><div class="wrap">
@@ -24,6 +25,7 @@
   <h1>Your store</h1>
   <form id="login" class="form">
     <label data-new>Dealership name<input name="store" autocomplete="organization" maxlength="80"></label>
+    <div id="google" class="google" hidden></div><p class="or" data-google hidden>or use your email</p>
     <label>Email<input name="email" type="email" autocomplete="username" required></label>
     <label>Password<input name="password" type="password" minlength="8" required></label>
     <button class="btn" id="go">Sign in</button>
@@ -48,6 +50,7 @@
   <div class="card"><div class="row"><b id="plan"></b><button class="link" id="billing">Manage billing</button></div>
     <p class="price"><b id="used"></b> <span id="of"></span></p><div class="meter"><i id="bar"></i></div><p id="renews" class="fine"></p>
     <label class="check"><input type="checkbox" id="extras"> <span>Allow extra cars at <b id="extra"></b> each</span></label></div>
+  <p class="fine">On the iPhone, sign in with this email. Signed up with Google? Tap Forgot password in the app once to choose a password.</p>
   <h2>Your team</h2><p class="lead">Add an email. They get a link to choose a password, then sign in on their iPhone. The email is titled “Reset your password for Frontline AI”.</p>
   <form id="add" class="form inline"><label>Email<input name="email" type="email" required autocomplete="off"></label><button class="btn">Add to team</button></form>
   <ul id="people" class="people"></ul>
@@ -62,14 +65,14 @@ function call(path,body){
   return fetch(API+path,{method:body?'POST':'GET',headers:Object.assign({'Content-Type':'application/json'},token?{Authorization:'Bearer '+token}:{}),body:body?JSON.stringify(body):undefined})
   .catch(function(){throw Error('No connection. Try again.')})
   .then(function(r){return r.json().catch(function(){return{}}).then(function(d){if(r.ok)return d;var e=Error(typeof d.message=='string'?d.message:r.status==422?'Check that and try again.':'Something went wrong. Try again in a few minutes.');e.code=d.code;throw e})})}
-function google(what,body){
+function gid(what,body){
   return fetch('https://identitytoolkit.googleapis.com/v1/accounts:'+what+'?key='+KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
   .catch(function(){throw Error('No connection. Try again.')})
   .then(function(r){return r.json().then(function(d){if(r.ok)return d;var c=(d.error||{}).message||'';
-    throw Error(/^EMAIL_EXISTS/.test(c)?'That email already has a login. Sign in instead.':/^TOO_MANY/.test(c)?'Too many tries. Wait a few minutes.':/^WEAK/.test(c)?'Choose a longer password.':/^INVALID|^EMAIL_NOT|^MISSING/.test(c)?"That email and password don't match.":'Sign-in is down right now. Try again in a few minutes.')})})}
+    throw Error(/^EMAIL_EXISTS/.test(c)?'That email already has a login. Sign in instead.':/^TOO_MANY/.test(c)?'Too many tries. Wait a few minutes.':/IDP|FEDERATED|OPERATION_NOT_ALLOWED/.test(c)?"Google sign-in didn't work. Try again, or use your email.":/^WEAK/.test(c)?'Choose a longer password.':/^INVALID|^EMAIL_NOT|^MISSING/.test(c)?"That email and password don't match.":'Sign-in is down right now. Try again in a few minutes.')})})}
 function busy(b,work){if(b.disabled)return;b.disabled=true;note('');work().catch(function(e){if(e.code=='signed_out')leave();note(e.message)}).then(function(){b.disabled=false})}
 function leave(){token=null;sessionStorage.removeItem('store');show('enter')}
-function mode(){var f=$('login');document.querySelector('[data-new]').hidden=!isNew;f.store.required=isNew;f.password.autocomplete=isNew?'new-password':'current-password';$('go').textContent=isNew?'Create account':'Sign in';$('mode').textContent=isNew?'Already have an account? Sign in':'New store? Create an account';$('forgot').hidden=isNew}
+function mode(){var f=$('login');document.querySelector('[data-new]').hidden=!isNew;f.store.required=isNew;f.password.autocomplete=isNew?'new-password':'current-password';$('go').textContent=isNew?'Create account':'Sign in';$('mode').textContent=isNew?'Already have an account? Sign in':'New store? Create an account';$('forgot').hidden=isNew;googleButton()}
 function draw(d){
   document.querySelectorAll('[data-name]').forEach(function(x){x.textContent=d.name});
   var s=d.store;if(!s.active)return show('choose');
@@ -87,11 +90,17 @@ function load(tries){return call('/v1/store').then(function(d){
   function(e){if(e.code=='not_manager')return call('/v1/account').then(function(d){document.querySelectorAll('[data-name]').forEach(function(x){x.textContent=d.name});show('staff')});throw e})}
 $('mode').onclick=function(){isNew=!isNew;note('');mode()};
 $('out').onclick=function(){note('');leave()};
-$('forgot').onclick=function(){var e=$('login').email;if(!e.reportValidity())return;busy(this,function(){return google('sendOobCode',{requestType:'PASSWORD_RESET',email:e.value.trim()}).then(function(){note('If '+e.value.trim()+' has a login, a link is on its way.')})})};
+$('forgot').onclick=function(){var e=$('login').email;if(!e.reportValidity())return;busy(this,function(){return gid('sendOobCode',{requestType:'PASSWORD_RESET',email:e.value.trim()}).then(function(){note('If '+e.value.trim()+' has a login, a link is on its way.')})})};
+function enter(login){var f=$('login');
+  return login.then(function(g){return call(isNew?'/v1/store':'/v1/store/session',{id_token:g.idToken,name:f.store.value.trim()}).catch(function(e){if(e.code=='no_store'&&!isNew){isNew=true;mode();throw Error('This login has no store yet. Enter your dealership name to create one, or ask your manager to add you.')}throw e})})
+  .then(function(d){token=d.token;sessionStorage.setItem('store',token);f.password.value='';return load(-1)})}
 $('login').onsubmit=function(ev){ev.preventDefault();var f=this;busy($('go'),function(){
-  return google(isNew?'signUp':'signInWithPassword',{email:f.email.value.trim(),password:f.password.value,returnSecureToken:true})
-  .then(function(g){return call(isNew?'/v1/store':'/v1/store/session',{id_token:g.idToken,name:f.store.value.trim()}).catch(function(e){if(e.code=='no_store'&&!isNew){isNew=true;mode();throw Error('This login has no store yet. Use Create account with the same email, or ask your manager to add you.')}throw e})})
-  .then(function(d){token=d.token;sessionStorage.setItem('store',token);f.password.value='';return load(-1)})})};
+  return enter(gid(isNew?'signUp':'signInWithPassword',{email:f.email.value.trim(),password:f.password.value,returnSecureToken:true}))})};
+function withGoogle(r){var f=$('login');if(isNew&&!f.store.reportValidity())return;
+  busy($('go'),function(){return enter(gid('signInWithIdp',{postBody:'id_token='+encodeURIComponent(r.credential)+'&providerId=google.com',requestUri:location.origin,returnSecureToken:true}))})}
+function googleButton(){if(!GOOGLE||!window.google||!google.accounts)return;var g=$('google');g.hidden=false;document.querySelector('[data-google]').hidden=false;g.textContent='';
+  google.accounts.id.renderButton(g,{theme:'outline',size:'large',shape:'pill',text:isNew?'signup_with':'signin_with',width:Math.min(360,g.offsetWidth||360)})}
+window.addEventListener('load',function(){if(!GOOGLE||!window.google||!google.accounts)return;google.accounts.id.initialize({client_id:GOOGLE,callback:withGoogle,ux_mode:'popup',auto_select:false,itp_support:true});googleButton()});
 document.querySelectorAll('[data-tier]').forEach(function(b){b.onclick=function(){busy(b,function(){return call('/v1/store/checkout',{tier:b.dataset.tier}).then(function(d){location.href=d.url})})}});
 $('billing').onclick=function(){busy(this,function(){return call('/v1/store/portal',{}).then(function(d){location.href=d.url})})};
 $('extras').onchange=function(){var on=this.checked,b=this;busy(b,function(){return call('/v1/store/extras',{on:on}).then(draw,function(e){b.checked=!on;throw e})})};

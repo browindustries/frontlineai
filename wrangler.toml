@@ -3,7 +3,7 @@ compatibility_date = "2026-12-17"
 workers_dev = false
 preview_urls = false
 routes = [
-  { pattern = "frontlinestudiousa.com", custom_domain = true }
+  { pattern = "https://frontlinestudiousa.com/*", zone_name = "frontlinestudiousa.com" }
 ]
 
 [build]

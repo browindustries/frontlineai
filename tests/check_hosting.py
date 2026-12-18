@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPSConnection, HTTPConnection
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -22,6 +23,14 @@ def fetch(url):
         client.close()
 
 
+BEACON = re.compile(rb'<script type="module" src="https://static\.cloudflareinsights\.com/[^>]*></script>\n?')
+
+
+def strip_beacon(body):
+    """Cloudflare Web Analytics may inject its own script into HTML; it is not part of our build."""
+    return BEACON.sub(b"", body)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default=DOMAIN, help="Use a staging hostname to skip public redirects")
@@ -37,7 +46,7 @@ def main():
     def check(path):
         status, headers, body = fetch(base + path)
         assert status == 200 and headers.get("CF-Ray"), (path, status, "check Cloudflare routing")
-        assert body == urls[path].read_bytes(), (path, "different content")
+        assert strip_beacon(body) == urls[path].read_bytes(), (path, "different content")
         if path.startswith("/account.html"):
             assert "noindex" in headers.get("X-Robots-Tag", ""), path
             assert "no-store" in headers.get("Cache-Control", ""), path
@@ -47,7 +56,7 @@ def main():
     with ThreadPoolExecutor(max_workers=5) as pool:
         list(pool.map(check, urls))
     status, _, body = fetch(base + "/frontline-check-missing-page")
-    assert status == 404 and body == (DIST / "404.html").read_bytes(), status
+    assert status == 404 and strip_beacon(body) == (DIST / "404.html").read_bytes(), status
     if host == DOMAIN:
         for origin in (f"http://{DOMAIN}", f"https://www.{DOMAIN}", f"http://www.{DOMAIN}"):
             for path in ("/", "/account.html?paid=1", "/pricing/?ref=dealer"):

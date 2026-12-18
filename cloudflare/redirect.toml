@@ -4,6 +4,6 @@ main = "./redirect.js"
 workers_dev = false
 preview_urls = false
 routes = [
-  { pattern = "www.frontlinestudiousa.com", custom_domain = true },
+  { pattern = "www.frontlinestudiousa.com/*", zone_name = "frontlinestudiousa.com" },
   { pattern = "http://frontlinestudiousa.com/*", zone_name = "frontlinestudiousa.com" }
 ]

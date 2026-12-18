@@ -32,8 +32,8 @@ npx wrangler@4.176.0 deploy --dry-run
 npx wrangler@4.176.0 deploy --config cloudflare/redirect.toml --dry-run
 ```
 
-With owner approval, deploy the main Worker with `npx wrangler@4.176.0 deploy`. Deploy the second Worker with `npx wrangler@4.176.0 deploy --config cloudflare/redirect.toml` when setting up the domains or changing redirect behavior. These commands update the custom domains as well as the code. Use the Cloudflare account that owns the zone.
+With owner approval, deploy the main Worker with `npx wrangler@4.176.0 deploy`. Deploy the second Worker with `npx wrangler@4.176.0 deploy --config cloudflare/redirect.toml` when setting up the domains or changing redirect behavior. These commands update the zone routes (`frontlinestudiousa.com/*` and `www`/HTTP redirects) as well as the code. The apex and `www` DNS records stay proxied (orange cloud) in Cloudflare, because Cloudflare refuses Custom Domains while the old GitHub Pages records exist. Use the Cloudflare account that owns the zone.
 
 Run `python3 tests/check_hosting.py` after deployment. It checks files, account URLs, the custom 404 and redirects without signing in. For a staging deployment, pass `--host` followed by its hostname.
 
-Keep the GitHub Pages configuration available during cutover. For an asset regression, roll back to the prior version in Cloudflare. To revert hosting entirely, detach the two Worker hostnames and HTTP route and restore the recorded GitHub Pages DNS records while the Pages site and certificate are still available.
+Keep the GitHub Pages configuration available during cutover. For an asset regression, roll back to the prior version in Cloudflare. To revert hosting entirely, remove the Worker routes, turn the proxy off, and restore the recorded GitHub Pages DNS records while the Pages site and certificate are still available.

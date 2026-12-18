@@ -37,3 +37,7 @@ With owner approval, deploy the main Worker with `npx wrangler@4.176.0 deploy`. 
 Run `python3 tests/check_hosting.py` after deployment. It checks files, account URLs, the custom 404 and redirects without signing in. For a staging deployment, pass `--host` followed by its hostname.
 
 Keep the GitHub Pages configuration available during cutover. For an asset regression, roll back to the prior version in Cloudflare. To revert hosting entirely, remove the Worker routes, turn the proxy off, and restore the recorded GitHub Pages DNS records while the Pages site and certificate are still available.
+
+## Cookies and analytics
+
+`consent.js` loads Google Analytics only after a visitor accepts. It stays off until `ID` holds the GA4 Measurement ID. The account page does not load it.

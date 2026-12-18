@@ -266,3 +266,13 @@ main a:not(.btn):hover,footer a:hover{color:var(--signal)}
   .shot-groups input{width:11pt;height:11pt;margin-top:1pt}
   .print-credit{display:block;margin-top:12pt;font-weight:700}
 }
+
+/* Cookie choice */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;max-width:640px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:16px 18px;background:var(--graphite);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.5);color:var(--snow);font-size:14px}
+.consent p{flex:1 1 260px;margin:0}.consent a{color:var(--snow)}
+.consent div{display:flex;gap:10px;margin-left:auto}
+.consent button{min-height:44px;min-width:104px;padding:0 18px;border:1px solid var(--steel);border-radius:8px;background:transparent;color:var(--snow);font:inherit;font-weight:600;cursor:pointer}
+.consent button:hover{border-color:var(--signal);color:var(--signal)}
+.cookie-settings{padding:0;border:0;background:none;color:var(--snow);font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.cookie-settings:hover{color:var(--signal)}
+@media print{.consent{display:none}}

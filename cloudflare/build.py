@@ -25,7 +25,7 @@ for loc in sitemap.findall("s:url/s:loc", ns):
         raise ValueError(f"Unexpected sitemap URL: {loc.text}")
     page = Path(url.path.lstrip("/")) / "index.html"
     copy(page, page)
-for name in ("account.html", "404.html", "style.css", "robots.txt", "sitemap.xml", "llms.txt"):
+for name in ("account.html", "404.html", "style.css", "consent.js", "robots.txt", "sitemap.xml", "llms.txt"):
     copy(name, name)
 for pattern in ("img/*.webp", "img/*.jpg", "img/*.png", "img/*.svg", "fonts/*.woff2", "fonts/*-OFL.txt"):
     for source in root.glob(pattern):

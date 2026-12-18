@@ -14,7 +14,7 @@
 <meta property="og:url" content="https://frontlinestudiousa.com/">
 <meta property="og:image" content="https://frontlinestudiousa.com/img/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A Nissan Rogue split between its original lot photo and a Frontline AI studio edit">
+<meta property="og:image:alt" content="An SUV split between its original lot photo and a Frontline AI studio edit">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#101216">
 <link rel="icon" href="/img/icon.png">
@@ -113,9 +113,9 @@
     <p class="fine">iPhone beta · iOS 18+ · <a href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20dealership%20beta">Ask about access</a></p>
   </div>
   <figure class="booth big">
-    <img id="herostudio" fetchpriority="high" src="/img/booth-silverado-grey.webp" width="1400" height="933" alt="Blue Chevrolet Silverado HD in the Grey studio">
+    <img id="herostudio" fetchpriority="high" src="/img/booth-silverado-grey.webp" width="1400" height="933" alt="Blue truck in the Grey studio">
     <a class="inset" href="/img/lot-silverado.webp">
-      <img src="/img/lot-silverado-360.webp" srcset="/img/lot-silverado-360.webp 360w, /img/lot-silverado.webp 700w" sizes="(min-width: 1220px) 260px, 22vw" width="360" height="312" alt="Open the original photo of the Silverado in the parking lot">
+      <img src="/img/lot-silverado-360.webp" srcset="/img/lot-silverado-360.webp 360w, /img/lot-silverado.webp 700w" sizes="(min-width: 1220px) 260px, 22vw" width="360" height="312" alt="Open the original photo of the truck in the parking lot">
       <span>As shot</span>
     </a>
     <span class="tag right" id="heroname" aria-live="polite">Grey booth</span>
@@ -125,11 +125,11 @@
 
 <section id="car" class="pad dark"><div class="wrap">
   <div class="split low"><h2>One car. One walk around it.</h2>
-    <div><p class="lead">A used Rogue on a winter lot, shot with an iPhone. Same car, same photos, in the booth you pick.</p>
+    <div><p class="lead">A used SUV on a winter lot, shot with an iPhone. Same car, same photos, in the booth you pick.</p>
       <div hidden class="switch" role="group" aria-label="Show the photos"><button type="button" data-show="lot" aria-pressed="false">On the lot</button><button type="button" data-show="white" aria-pressed="false">White</button><button type="button" data-show="grey" aria-pressed="true">Grey</button></div></div></div>
   <div class="set" id="set">
-    <figure class="swap"><img loading="lazy" class="studio" src="/img/booth-angle-grey.webp" width="1200" height="900" alt="Front driver side angle of the Rogue in the booth"><img loading="lazy" class="lot" src="/img/booth-angle-lot.webp" width="1200" height="900" alt="The same angle in the parking lot"></figure>
-    <figure class="swap"><img loading="lazy" class="studio" src="/img/booth-rear-grey.webp" width="1200" height="900" alt="Rear of the Rogue in the booth"><img loading="lazy" class="lot" src="/img/booth-rear-lot-800.webp" srcset="/img/booth-rear-lot-800.webp 800w, /img/booth-rear-lot.webp 1200w" sizes="(max-width: 560px) calc(100vw - 40px), (min-width: 1220px) 580px, 48vw" width="800" height="600" alt="The same rear photo in the parking lot"></figure>
+    <figure class="swap"><img loading="lazy" class="studio" src="/img/booth-angle-grey.webp" width="1200" height="900" alt="Front driver side angle of the SUV in the booth"><img loading="lazy" class="lot" src="/img/booth-angle-lot.webp" width="1200" height="900" alt="The same angle in the parking lot"></figure>
+    <figure class="swap"><img loading="lazy" class="studio" src="/img/booth-rear-grey.webp" width="1200" height="900" alt="Rear of the SUV in the booth"><img loading="lazy" class="lot" src="/img/booth-rear-lot-800.webp" srcset="/img/booth-rear-lot-800.webp 800w, /img/booth-rear-lot.webp 1200w" sizes="(max-width: 560px) calc(100vw - 40px), (min-width: 1220px) 580px, 48vw" width="800" height="600" alt="The same rear photo in the parking lot"></figure>
   </div>
   <p class="more"><a href="/car-photo-backgrounds/">Compare all three studio backgrounds</a> <a href="/how-it-works/">How it works</a></p>
 </div></section>
@@ -178,7 +178,7 @@
       <div><h2>Company</h2><ul><li><a href="https://browindustries.github.io/">Brow Industries</a></li><li><a href="mailto:abrow@onvergehq.com">Contact us</a></li><li><a href="/account.html">Dealer sign in</a></li></ul></div>
     </nav>
   </div>
-  <p class="foot-note">Studio photos on this site were made with Frontline AI from photos taken on a real lot. vAuto and Provision are trademarks of Cox Automotive. Frontline AI is not affiliated with or endorsed by Cox Automotive, Nissan or General Motors.</p>
+  <p class="foot-note">Studio photos on this site were made with Frontline AI from photos taken on a real lot. vAuto and Provision are trademarks of Cox Automotive. Frontline AI is not affiliated with or endorsed by Cox Automotive.</p>
   <div class="foot-bottom">
     <p>© 2026 Brow Industries LLC. All rights reserved.</p>
     <nav class="foot" aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
@@ -196,7 +196,7 @@ document.querySelectorAll('.compare input').forEach(input => {
 });
 (function(){ // the hero: pick a booth
   var img=document.getElementById('herostudio'),name=document.getElementById('heroname'),b=document.querySelectorAll('[data-hero]');
-  b.forEach(function(x){x.addEventListener('click',function(){img.src='/img/booth-silverado-'+x.dataset.hero+'.webp';img.alt='Blue Chevrolet Silverado HD in the '+x.textContent+' studio';name.textContent=x.textContent+' booth';b.forEach(function(y){y.setAttribute('aria-pressed',y==x)})})});
+  b.forEach(function(x){x.addEventListener('click',function(){img.src='/img/booth-silverado-'+x.dataset.hero+'.webp';img.alt='Blue truck in the '+x.textContent+' studio';name.textContent=x.textContent+' booth';b.forEach(function(y){y.setAttribute('aria-pressed',y==x)})})});
 })();
 (function(){ // the car: lot or a booth
   var set=document.getElementById('set'),b=document.querySelectorAll('[data-show]'),touched=false,last='grey';

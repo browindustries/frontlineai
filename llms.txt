@@ -1,6 +1,6 @@
 # Frontline AI
 
-> Frontline AI by Brow Industries LLC is an iPhone photography app for car dealerships. It guides each vehicle shot, creates optional AI studio backgrounds and saves photos in listing order.
+> Frontline AI by Brow Industries LLC is an iPhone photography app for car dealerships. It guides each vehicle shot, creates optional studio backgrounds and saves photos in listing order.
 
 ## Product and access
 

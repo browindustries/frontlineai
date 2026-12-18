@@ -15,7 +15,7 @@ Run `python3 tests/check_site.py` from the repo root. It checks the sitemap, loc
 
 Before publishing, check the gallery controls, phone navigation and checklist print layout. At 120 cars both plans cost $599. At 180 cars Max costs $616.50. Avoid making a real purchase while testing.
 
-The public pages include all essential copy and links in the HTML. Keep the original vehicle photos and AI edits clearly labeled. Only use photos cleared for public display.
+The public pages include all essential copy and links in the HTML. Keep the original vehicle photos and studio edits clearly labeled. Only use photos cleared for public display.
 
 
 ## Cloudflare hosting

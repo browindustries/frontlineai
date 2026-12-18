@@ -71,7 +71,8 @@ class Page(HTMLParser):
 
 def check():
     pages = {urljoin(BASE, p.parent.relative_to(ROOT).as_posix() + "/"): Page(p)
-             for p in ROOT.rglob("index.html")}
+             for p in ROOT.rglob("index.html")
+             if p.relative_to(ROOT).parts[0] not in {"dist", "node_modules", ".wrangler"}}
     sitemap = ElementTree.parse(ROOT / "sitemap.xml")
     entries = sitemap.findall("s:url", NS)
     listed = [entry.findtext("s:loc", namespaces=NS) for entry in entries]

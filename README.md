@@ -1,6 +1,6 @@
 # Frontline AI
 
-[frontlinestudiousa.com](https://frontlinestudiousa.com/) is the dealership website for Frontline AI. It serves plain HTML, CSS, local fonts and WebP photos from the domain root. No build step is required.
+[frontlinestudiousa.com](https://frontlinestudiousa.com/) is the dealership website for Frontline AI. It serves plain HTML, CSS, local fonts and WebP photos from the domain root. The website runs without a JavaScript framework. Cloudflare deploys a directory containing only public files.
 
 ## Dealer pages
 
@@ -16,3 +16,24 @@ Run `python3 tests/check_site.py` from the repo root. It checks the sitemap, loc
 Before publishing, check the gallery controls, phone navigation and checklist print layout. At 120 cars both plans cost $599. At 180 cars Max costs $616.50. Avoid making a real purchase while testing.
 
 The public pages include all essential copy and links in the HTML. Keep the original vehicle photos and AI edits clearly labeled. Only use photos cleared for public display.
+
+
+## Cloudflare hosting
+
+The main Worker serves static assets on `frontlinestudiousa.com`. A separate redirect Worker sends `www` and plain HTTP requests to the same path and query on the HTTPS site. The app server and Stripe integration stay on their existing services.
+
+The root Wrangler configuration runs `python3 cloudflare/build.py` to copy pages listed in the sitemap, account and error pages, public assets and Cloudflare rules into `dist/`. Keep `/account.html?new` and `/account.html?paid=1` working. The internal rewrite lets both URLs open without dropping the query string or redirecting the user.
+
+Check the deployment locally with Python 3.9+ and Wrangler 4.
+
+```sh
+python3 tests/check_site.py
+npx wrangler@4.176.0 deploy --dry-run
+npx wrangler@4.176.0 deploy --config cloudflare/redirect.toml --dry-run
+```
+
+With owner approval, deploy the main Worker with `npx wrangler@4.176.0 deploy`. Deploy the second Worker with `npx wrangler@4.176.0 deploy --config cloudflare/redirect.toml` when setting up the domains or changing redirect behavior. These commands update the custom domains as well as the code. Use the Cloudflare account that owns the zone.
+
+Run `python3 tests/check_hosting.py` after deployment. It checks files, account URLs, the custom 404 and redirects without signing in. For a staging deployment, pass `--host` followed by its hostname.
+
+Keep the GitHub Pages configuration available during cutover. For an asset regression, roll back to the prior version in Cloudflare. To revert hosting entirely, detach the two Worker hostnames and HTTP route and restore the recorded GitHub Pages DNS records while the Pages site and certificate are still available.

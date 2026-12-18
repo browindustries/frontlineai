@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://frontlinestudiousa.com/</loc>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/booth-silverado-grey.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/booth-angle-grey.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/wheel-studio.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/roof-studio.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://frontlinestudiousa.com/how-it-works/</loc>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/app-camera.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/app-review.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/booth-angle-white.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://frontlinestudiousa.com/car-photo-backgrounds/</loc>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/booth-silverado-white.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/booth-silverado-grey.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/booth-silverado-dark.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/booth-rear-white.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/seat-studio.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://frontlinestudiousa.com/dealership-photo-checklist/</loc>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/app-camera.webp</image:loc></image:image>
+  </url>
+  <url><loc>https://frontlinestudiousa.com/pricing/</loc></url>
+  <url><loc>https://frontlinestudiousa.com/support/</loc></url>
+  <url><loc>https://frontlinestudiousa.com/privacy/</loc></url>
+  <url><loc>https://frontlinestudiousa.com/terms/</loc></url>
+</urlset>

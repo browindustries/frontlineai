@@ -1,0 +1,20 @@
+# Frontline AI
+
+> Frontline AI by Brow Industries LLC is an iPhone photography app for car dealerships. It guides each vehicle shot, creates optional AI studio backgrounds and saves photos in listing order.
+
+## Product and access
+
+- [Frontline AI](https://frontlinestudiousa.com/): Product overview, example vehicle photos and questions from dealers.
+- [How it works](https://frontlinestudiousa.com/how-it-works/): VIN scan, guided camera, dealer logo, photo review and manual upload to vAuto Provision.
+- [Pricing](https://frontlinestudiousa.com/pricing/): Monthly store plans, included vehicles, extra cars and cost calculator.
+- [Dealer support](https://frontlinestudiousa.com/support/): Current iPhone requirements, beta access and account help.
+
+## Dealer resources
+
+- [Dealership photo checklist](https://frontlinestudiousa.com/dealership-photo-checklist/): A printable list for exterior angles, wear, interiors and cargo.
+- [Car photo backgrounds](https://frontlinestudiousa.com/car-photo-backgrounds/): White, Grey and Dark studio examples, before-and-after comparisons and details to check for accuracy.
+
+## Optional
+
+- [Privacy policy](https://frontlinestudiousa.com/privacy/)
+- [Terms of use](https://frontlinestudiousa.com/terms/)

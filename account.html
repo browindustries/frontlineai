@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>Your store | Frontline AI</title>
+<title>Your dealership | Frontline AI</title>
 <meta name="theme-color" content="#101216">
 <link rel="icon" href="/img/icon.png">
 <link rel="stylesheet" href="/style.css">
@@ -19,10 +19,10 @@
 </div></header>
 <main class="wrap narrow" id="main">
 <p id="note" class="note" role="status" hidden></p>
-<noscript><p class="note">Turn on JavaScript to manage your store.</p></noscript>
+<noscript><p class="note">Turn on JavaScript to manage your dealership.</p></noscript>
 
 <section id="enter" hidden>
-  <h1>Your store</h1>
+  <h1>Your dealership</h1>
   <form id="login" class="form">
     <label data-new>Dealership name<input name="store" autocomplete="organization" maxlength="80"></label>
     <div id="google" class="google" hidden></div><p class="or" data-google hidden>or use your email</p>
@@ -34,7 +34,7 @@
   </form>
 </section>
 
-<section id="staff" hidden><h1 data-name></h1><p class="lead">You're all set. Open Frontline AI on your iPhone and sign in with your store. Billing and logins are up to your manager.</p></section>
+<section id="staff" hidden><h1 data-name></h1><p class="lead">You're all set. Open Frontline AI on your iPhone and sign in to your dealership. Billing and logins are up to your manager.</p></section>
 
 <section id="choose" hidden>
   <h1>Pick a plan</h1><p class="lead">Pay by the month. Cancel any time.</p>
@@ -61,7 +61,7 @@
     <div class="foot-brand">
       <a href="/" aria-label="Frontline AI home"><img src="/img/lockup-dark.svg" alt="Frontline AI" width="685" height="100"></a>
       <p>Studio-quality vehicle photography for dealerships, shot on iPhone.</p>
-      <a class="btn small" href="/account.html?new">Sign up your store</a>
+      <a class="btn small" href="/account.html?new">Sign up your dealership</a>
     </div>
     <nav class="foot-cols" aria-label="Footer">
       <div><h2>Product</h2><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/try/">Try your own car</a></li><li><a href="/car-photo-backgrounds/">Studio backgrounds</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
@@ -91,7 +91,7 @@ function gid(what,body){
     throw Error(/^EMAIL_EXISTS/.test(c)?'That email already has a login. Sign in instead.':/^TOO_MANY/.test(c)?'Too many tries. Wait a few minutes.':/IDP|FEDERATED|OPERATION_NOT_ALLOWED/.test(c)?"Google sign-in didn't work. Try again, or use your email.":/^WEAK/.test(c)?'Choose a longer password.':/^INVALID|^EMAIL_NOT|^MISSING/.test(c)?"That email and password don't match.":'Sign-in is down right now. Try again in a few minutes.')})})}
 function busy(b,work){if(b.disabled)return;b.disabled=true;note('');work().catch(function(e){if(e.code=='signed_out')leave();note(e.message)}).then(function(){b.disabled=false})}
 function leave(){token=null;sessionStorage.removeItem('store');show('enter')}
-function mode(){var f=$('login');document.querySelector('[data-new]').hidden=!isNew;f.store.required=isNew;f.password.autocomplete=isNew?'new-password':'current-password';$('go').textContent=isNew?'Create account':'Sign in';$('mode').textContent=isNew?'Already have an account? Sign in':'New store? Create an account';$('forgot').hidden=isNew;googleButton()}
+function mode(){var f=$('login');document.querySelector('[data-new]').hidden=!isNew;f.store.required=isNew;f.password.autocomplete=isNew?'new-password':'current-password';$('go').textContent=isNew?'Create account':'Sign in';$('mode').textContent=isNew?'Already have an account? Sign in':'New dealership? Create an account';$('forgot').hidden=isNew;googleButton()}
 function draw(d){
   document.querySelectorAll('[data-name]').forEach(function(x){x.textContent=d.name});
   var s=d.store;if(!s.active)return show('choose');
@@ -111,7 +111,7 @@ $('mode').onclick=function(){isNew=!isNew;note('');mode()};
 $('out').onclick=function(){note('');leave()};
 $('forgot').onclick=function(){var e=$('login').email;if(!e.reportValidity())return;busy(this,function(){return gid('sendOobCode',{requestType:'PASSWORD_RESET',email:e.value.trim()}).then(function(){note('If '+e.value.trim()+' has a login, a link is on its way.')})})};
 function enter(login){var f=$('login');
-  return login.then(function(g){return call(isNew?'/v1/store':'/v1/store/session',{id_token:g.idToken,name:f.store.value.trim()}).catch(function(e){if(e.code=='no_store'&&!isNew){isNew=true;mode();throw Error('This login has no store yet. Enter your dealership name to create one, or ask your manager to add you.')}throw e})})
+  return login.then(function(g){return call(isNew?'/v1/store':'/v1/store/session',{id_token:g.idToken,name:f.store.value.trim()}).catch(function(e){if(e.code=='no_store'&&!isNew){isNew=true;mode();throw Error('This login has no dealership yet. Enter your dealership name to create one, or ask your manager to add you.')}throw e})})
   .then(function(d){token=d.token;sessionStorage.setItem('store',token);f.password.value='';return load(-1)})}
 $('login').onsubmit=function(ev){ev.preventDefault();var f=this;busy($('go'),function(){
   return enter(gid(isNew?'signUp':'signInWithPassword',{email:f.email.value.trim(),password:f.password.value,returnSecureToken:true}))})};

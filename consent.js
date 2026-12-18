@@ -1,6 +1,6 @@
 // Google Analytics, with cookies, only after the visitor accepts. Not loaded on the account page.
 (function () {
-  var ID = ''; // GA4 Measurement ID, "G-XXXXXXXXXX". While empty: no banner and no tracking.
+  var ID = 'G-4823V3DQ6S'; // GA4 Measurement ID for the frontlinestudiousa.com stream.
   if (!ID) return;
 
   var KEY = 'cookie-choice';

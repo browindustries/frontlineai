@@ -40,4 +40,4 @@ Keep the GitHub Pages configuration available during cutover. For an asset regre
 
 ## Cookies and analytics
 
-`consent.js` loads Google Analytics only after a visitor accepts. It stays off until `ID` holds the GA4 Measurement ID. The account page does not load it.
+`consent.js` loads Google Analytics only after a visitor accepts. The GA4 Measurement ID is `ID` at the top of the file. The account page does not load it.

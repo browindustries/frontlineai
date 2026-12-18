@@ -276,3 +276,12 @@ main a:not(.btn):hover,footer a:hover{color:var(--signal)}
 .cookie-settings{padding:0;border:0;background:none;color:var(--snow);font:inherit;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
 .cookie-settings:hover{color:var(--signal)}
 @media print{.consent{display:none}}
+
+/* Try your own car */
+.try{max-width:900px}.try .btn{margin-top:28px;cursor:pointer}.try label.btn:focus-within{outline:3px solid var(--signal);outline-offset:4px}
+.visually{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.try [hidden]{display:none}
+.status{margin-top:18px;min-height:1.5em}
+#check{margin-top:14px}
+#result{margin:22px 0 0}#result .compare img{display:block;height:auto}#result .compare .lot{height:100%;object-fit:cover}
+.tiny{margin-top:14px;font-size:11px;line-height:1.5;color:var(--steel);opacity:.85}

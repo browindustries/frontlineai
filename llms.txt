@@ -6,6 +6,7 @@
 
 - [Frontline AI](https://frontlinestudiousa.com/): Product overview, example vehicle photos and questions from dealers.
 - [How it works](https://frontlinestudiousa.com/how-it-works/): VIN scan, guided camera, dealer logo, photo review and manual upload to vAuto Provision.
+- [Try your own car](https://frontlinestudiousa.com/try/): Free preview of a dealer's own lot photo in the white studio.
 - [Pricing](https://frontlinestudiousa.com/pricing/): Monthly store plans, included vehicles, extra cars and cost calculator.
 - [Dealer support](https://frontlinestudiousa.com/support/): Current iPhone requirements, beta access and account help.
 

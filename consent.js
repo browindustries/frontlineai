@@ -69,6 +69,11 @@
     footer.appendChild(settings);
   }
 
+  // The page's own events, such as a photo tried on /try/.
+  document.addEventListener('frontline', function (event) {
+    if (loaded && !window['ga-disable-' + ID]) gtag('event', event.detail);
+  });
+
   // The two actions that show a dealer is interested.
   document.addEventListener('click', function (event) {
     var link = event.target.closest && event.target.closest('a[href]');

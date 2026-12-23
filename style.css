@@ -377,3 +377,4 @@ main a:not(.btn):hover{color:var(--signal)}
 @media(max-width:820px){.angles{grid-template-columns:1fr 1fr;gap:20px 12px}.angles span{font-size:14px}.help{grid-template-columns:minmax(0,1fr)}}
 @media print{.angles-row{display:none}}
 @media(min-width:821px){.help section:last-child:nth-child(odd){grid-column:1/-1}}
+.stage-bar{position:relative;z-index:1}

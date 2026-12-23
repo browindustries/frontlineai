@@ -53,10 +53,10 @@
 </div></header>
 
 <main id="main">
-<section class="pad top"><div class="wrap try">
+<section class="pad top"><div class="wrap split try-split"><div class="try">
   <h1>Try your own car<i>.</i></h1>
   <p class="lead">Photograph a whole car on your lot and see it in our white studio in about 20 seconds. Free, no account.</p>
-  <p class="fine">Stand back so the whole car is in the picture.</p>
+  <ul class="ticks"><li>Get the whole car in the picture</li><li>Hold the phone level, at chest height</li><li>Leave people out</li></ul>
 
   <noscript><p class="lead">Turn on JavaScript to try a photo.</p></noscript>
   <div id="demo" hidden>
@@ -78,9 +78,11 @@
     </figure>
 
     <p class="tiny">Preview only. The iPhone app gets better results: it guides the shot, cuts out the car on the phone and checks the details.</p>
-    <p class="tiny">We send your photo to our processing providers and don’t keep it. Please leave people out. <a href="/privacy/">Privacy policy</a></p>
-  </div>
+    <p class="tiny">We send your photo to our processing providers and don’t keep it. <a href="/privacy/">Privacy policy</a></p>
+  </div></div>
+  <figure class="sample"><div class="compare" style="--p:50%"><img src="/img/suv-angle-white.webp" width="1800" height="1182" alt="Silver SUV in the White studio"><img class="lot" src="/img/suv-angle-lot.webp" width="1100" height="722" alt="The same SUV as it was shot outdoors"><span class="line" aria-hidden="true"><b></b></span><input hidden type="range" min="0" max="100" value="50" aria-label="Original share of the example photo"></div><figcaption>An example made with the iPhone app. Drag to compare.</figcaption></figure>
 </div></section>
+<section class="end"><div class="wrap"><h2>Want to see your whole lot like this?</h2><div class="cta"><a class="btn" href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20demo&body=Dealership%3A%0APhone%3A%0ACars%20per%20month%3A%0ABest%20time%20to%20call%3A">Book a demo</a><a class="btn ghost" href="/pricing/">See pricing</a></div></div></section>
 </main>
 
 <footer class="site"><div class="wrap">
@@ -108,15 +110,13 @@
   var SITEKEY = '0x4AAAAAAG11wBLMya3_hSGj'; // Cloudflare Turnstile. The page stays closed until this is set.
   var demo = document.getElementById('demo'), input = document.getElementById('photo'), status = document.getElementById('status');
   var form = document.getElementById('who'), result = document.getElementById('result'), pick = document.getElementById('pick');
-  var before = document.getElementById('before'), after = document.getElementById('after'), range = result.querySelector('input');
+  var before = document.getElementById('before'), after = document.getElementById('after');
   var photo, token = '', widget, waiting = false, busy = false, timer;
 
   function say(text) { status.textContent = text; }
   function track(name) { document.dispatchEvent(new CustomEvent('frontline', { detail: name })); }
 
-  range.addEventListener('input', function () { range.parentNode.style.setProperty('--p', range.value + '%'); });
-
-  if (!SITEKEY) { document.querySelector('.try .fine').textContent = 'The free preview opens soon.'; return; }
+  if (!SITEKEY) { document.querySelector('.ticks').textContent = 'The free preview opens soon.'; return; }
   demo.hidden = false;
   window.turnstileReady = function () {
     widget = turnstile.render('#check', { sitekey: SITEKEY, theme: 'dark', appearance: 'interaction-only',
@@ -183,6 +183,7 @@
   }
 })();
 </script>
+<script src="/studio.js" defer></script>
 <script src="/consent.js" defer></script>
 </body>
 </html>

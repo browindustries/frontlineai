@@ -358,3 +358,22 @@ main a:not(.btn):hover{color:var(--signal)}
 @media(max-width:820px){.stage img{aspect-ratio:1800/1182}.stage,.spin{border-radius:16px}.stage-bar{gap:14px;font-size:14px}}
 @media(max-width:560px){.stage-bar{display:block}.stage-bar p{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.stage .room,.spin img{transition:none}}
+
+/* The other pages */
+.showroom{padding-bottom:0}.showroom .wrap .wrap{width:min(1180px,100%)}.showroom .lead{margin-top:0}.showroom .stage{margin-top:clamp(28px,4vw,52px)}.showroom .stage-bar{color:var(--snow)}
+.rooms h3,.trio figcaption h3{font-size:clamp(28px,3vw,38px)}.trio figcaption p{margin-top:10px;color:var(--steel);font-weight:400}.trio figure>img{width:100%;border-radius:16px;aspect-ratio:3/2;object-fit:cover}
+.glass{margin-top:clamp(52px,7vw,96px)}#before-after .glass h3{margin-top:0}
+.step h2{font-size:clamp(34px,4vw,50px)}#how h2{font-size:clamp(34px,4vw,50px)}.step.wide#how{padding-top:0}
+.how .cutout img{object-fit:contain;padding:6%}
+.how .compare{touch-action:pan-y}.how .line b{scale:.8}
+.angles{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px 18px;counter-reset:n}
+.angles li{counter-increment:n}.angles img{width:100%;border-radius:14px}.angles span{display:block;margin-top:10px;font-size:16px;font-weight:600}.angles span:before{content:counter(n) ". ";color:var(--signal)}
+.fit{margin-top:8px;color:var(--signal);font-weight:600;font-size:16px}
+.try-split{align-items:start}.try-split .try{max-width:none}.try-split h1{font-size:clamp(40px,6vw,76px)}
+.ticks{list-style:none;padding:0;margin-top:22px}.ticks li{position:relative;padding:5px 0 5px 32px}.ticks li:before{content:"";position:absolute;left:4px;top:11px;width:8px;height:14px;border:solid var(--signal);border-width:0 3px 3px 0;rotate:42deg}
+.sample figcaption{margin-top:12px;color:var(--steel);font-size:15px}.tiny{font-size:13px;opacity:1}
+.try-split:has(#result:not([hidden])){grid-template-columns:minmax(0,900px)}.try-split:has(#result:not([hidden])) .sample{display:none}
+.help{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:clamp(40px,5vw,64px)}.help section{padding:clamp(24px,2.8vw,36px);border-radius:20px;background:var(--graphite)}.help h2{margin-top:0}.help p{color:var(--steel)}
+@media(max-width:820px){.angles{grid-template-columns:1fr 1fr;gap:20px 12px}.angles span{font-size:14px}.help{grid-template-columns:minmax(0,1fr)}}
+@media print{.angles-row{display:none}}
+@media(min-width:821px){.help section:last-child:nth-child(odd){grid-column:1/-1}}

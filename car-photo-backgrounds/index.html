@@ -55,56 +55,59 @@
 </div></header>
 
 <main id="main">
-<section class="pad top"><div class="wrap">
-  <div class="split low">
+<section class="top showroom"><div class="wrap wide">
+  <div class="wrap split low">
     <h1>Car photo backgrounds<i>.</i></h1>
-    <div>
-      <p class="lead">One SUV, three studios. Compare White, Grey and Dark on the same iPhone photo before choosing a background for your dealership’s listings.</p>
-      <p class="more"><a href="#before-after">See the SUV before and after</a></p>
-    </div>
+    <p class="lead">Three studios, one iPhone photo. Try White, Grey and Dark on the same SUV, then pick the one your dealership will use for every car.</p>
   </div>
+  <div class="stage compare" id="stage" style="--p:0%" data-room="grey">
+    <img class="room on" data-room="grey" fetchpriority="high" src="/img/suv-angle-grey.webp" srcset="/img/suv-angle-grey-900.webp 900w, /img/suv-angle-grey.webp 1800w" sizes="(min-width: 1500px) 1440px, calc(100vw - 40px)" width="1800" height="1182" alt="Silver SUV in the Grey studio">
+    <img class="lot" src="/img/suv-angle-lot.webp" width="1100" height="722" alt="The same SUV as it was shot outdoors, with trees and buildings behind it">
+    <span class="line" aria-hidden="true"><b></b></span>
+    <span class="tag left">As shot</span><span class="tag right" id="roomname" aria-live="polite">Grey studio</span>
+    <input hidden type="range" min="0" max="100" value="0" aria-label="Original share of the photo">
+  </div>
+  <div class="stage-bar"><div hidden class="switch studios" role="group" aria-label="Pick a studio"><button type="button" data-hero="white" aria-pressed="false">White</button><button type="button" data-hero="grey" aria-pressed="true">Grey</button><button type="button" data-hero="dark" aria-pressed="false">Dark</button></div>
+  <p>Drag the photo. Pick a studio.</p></div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <h2>Which studio fits your inventory<i>?</i></h2>
   <div class="trio rooms">
-    <figure>
-      <a href="/img/suv-angle-white.webp"><img src="/img/suv-angle-white.webp" width="1800" height="1182" fetchpriority="high" alt="Silver SUV in the White studio, full size"></a>
-      <figcaption><h2>White</h2><p>The light wall makes the black grille, mirrors and wheels easy to pick out. On a white vehicle, check the roofline against the wall.</p></figcaption>
-    </figure>
-    <figure>
-      <a href="/img/suv-angle-grey.webp"><img src="/img/suv-angle-grey.webp" width="1800" height="1182" alt="Silver SUV in the Grey studio, full size"></a>
-      <figcaption><h2>Grey</h2><p>A good starting point for a mix of paint colors. Here the silver paint stands out from the wall and you can still follow the shadow under the front tire.</p></figcaption>
-    </figure>
-    <figure>
-      <a href="/img/suv-angle-dark.webp"><img src="/img/suv-angle-dark.webp" width="1800" height="1182" alt="Silver SUV in the Dark studio, full size"></a>
-      <figcaption><h2>Dark</h2><p>Look at the warm light on the floor and the edge of the hood. On a dark vehicle, check that you can still see the tread and trim.</p></figcaption>
-    </figure>
+    <figure><img loading="lazy" src="/img/more-truck-red-white.webp" width="1200" height="800" alt="Rear of a red truck in the White studio">
+      <figcaption><h3>White</h3><p>Bright and clean. Strong colors, black trim and dark wheels are easy to pick out. On a white vehicle, check the roofline against the wall.</p></figcaption></figure>
+    <figure><img loading="lazy" src="/img/more-truck-red-grey.webp" width="1200" height="800" alt="Red truck in the Grey studio">
+      <figcaption><h3>Grey</h3><p>The safe pick for a mix of paint colors. Light and dark vehicles both stand out from the wall.</p></figcaption></figure>
+    <figure><img loading="lazy" src="/img/more-suv-white-dark.webp" width="1200" height="800" alt="White SUV in the Dark studio">
+      <figcaption><h3>Dark</h3><p>Warm light on a dark floor. White and silver paint stand out most. On a black vehicle, check that you can still see the tires and trim.</p></figcaption></figure>
   </div>
-  <p class="fine">Open a photo for the full-size view or <a href="/img/suv-angle-lot.webp">see the original lot photo</a>. These are studio edits of the same SUV.</p>
+  <p class="fine">See the silver SUV full size in <a href="/img/suv-angle-white.webp">White</a>, <a href="/img/suv-angle-grey.webp">Grey</a> and <a href="/img/suv-angle-dark.webp">Dark</a>, or <a href="/img/suv-angle-lot.webp">as it was shot</a>.</p>
 </div></section>
 
 <section class="pad dark" id="before-after"><div class="wrap">
   <h2>What changes in a listing<i>?</i></h2>
-  <p class="lead">Look at the liftgate on this SUV. In the original, the photographer’s shadow crosses the paint. In the studio, the light falls evenly across it.</p>
+  <p class="lead">The street, the trees and the blue cast from the sky are gone. The car stands on the studio floor in soft, even light.</p>
   <div class="set examples">
-    <figure><img loading="lazy" src="/img/booth-rear-lot-800.webp" srcset="/img/booth-rear-lot-800.webp 800w, /img/booth-rear-lot.webp 1200w" sizes="(max-width: 560px) calc(100vw - 40px), (min-width: 1220px) 580px, 48vw" width="800" height="600" alt="Rear of an SUV on a snowy lot with a shadow across the liftgate"><figcaption>On the lot</figcaption></figure>
-    <figure><img loading="lazy" src="/img/booth-rear-white.webp" width="1200" height="900" alt="Rear of the same SUV against the white studio wall"><figcaption>White studio</figcaption></figure>
+    <figure><img loading="lazy" src="/img/spin-3-lot.webp" width="1000" height="667" alt="Rear corner of a silver SUV on the lot with trees and houses behind it"><figcaption>On the lot</figcaption></figure>
+    <figure><img loading="lazy" src="/img/spin-3-studio.webp" width="1400" height="933" alt="The same rear corner of the SUV in the Grey studio"><figcaption>Grey studio</figcaption></figure>
   </div>
   <p class="lead">For a whole-car photo, Studio can change parts of the vehicle as it rebuilds the background, light and reflections. Zoom in on the badges, trim and wear before you approve the result.</p>
-  <h3>What about the view through the glass?</h3>
-  <div class="set examples">
-    <figure><img loading="lazy" src="/img/seat-lot.webp" width="1000" height="750" alt="Front passenger seat with snow and trees through the side window"><figcaption>Original interior</figcaption></figure>
-    <figure><img loading="lazy" src="/img/seat-studio.webp" width="1000" height="750" alt="The same passenger seat with the studio wall visible through the window and in the mirror"><figcaption>Studio interior</figcaption></figure>
+  <div class="split glass">
+    <div><h3>What about the view through the glass?</h3>
+      <p class="lead">For interiors and close-ups, Frontline keeps the seat, stitching and controls from your photo. It replaces the view through the window and in the mirror. Drag the photo to compare.</p></div>
+    <div class="compare" style="--p:50%"><img loading="lazy" src="/img/seat-studio.webp" width="1000" height="750" alt="Front passenger seat with the studio wall outside the window and in the mirror"><img loading="lazy" class="lot" src="/img/seat-lot.webp" width="1000" height="750" alt="The same seat with snow and trees outside the window"><span class="line" aria-hidden="true"><b></b></span><input hidden type="range" min="0" max="100" value="50" aria-label="Original share of the interior photo"></div>
   </div>
-  <p class="lead">For interiors and close-ups, Frontline keeps the seat, stitching and controls from your photo. It replaces the view through the window and in the mirror. Compare the seams along the seat and the edge of the door in both shots.</p>
 </div></section>
 
 <section class="pad"><div class="wrap split">
-  <h2>One booth for the whole car<i>.</i></h2>
+  <h2>One booth for every car<i>.</i></h2>
   <ol class="list">
     <li><b>Pick your background in Settings</b><span>New cars use that booth. Changing it later leaves existing cars in their original booth.</span></li>
     <li><b>Match the angles</b><span>Use the <a href="/dealership-photo-checklist/">dealership photo checklist</a> or follow the outline on your iPhone. Retake a photo if a bumper is cut off.</span></li>
     <li><b>Compare before publishing</b><span>Check the paint, wheels, badges and damage against the original. Redo a bad edit or keep your shot. <a href="/how-it-works/#vauto">Save the set for your listing.</a></span></li>
   </ol>
 </div></section>
-<section class="end"><div class="wrap"><h2>What would it cost for your lot?</h2><a class="btn" href="/pricing/">See dealership pricing</a></div></section>
+<section class="end"><div class="wrap"><h2>See your own car in the studio.</h2><div class="cta"><a class="btn" href="/try/">Try your own car</a><a class="btn ghost" href="/pricing/">See dealership pricing</a></div></div></section>
 </main>
 
 <footer class="site"><div class="wrap">
@@ -126,6 +129,7 @@
     <nav class="foot" aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
   </div>
 </div></footer>
+<script src="/studio.js" defer></script>
 <script src="/consent.js" defer></script>
 </body>
 </html>

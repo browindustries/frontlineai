@@ -3,8 +3,10 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://frontlinestudiousa.com/</loc>
-    <image:image><image:loc>https://frontlinestudiousa.com/img/booth-silverado-grey.webp</image:loc></image:image>
-    <image:image><image:loc>https://frontlinestudiousa.com/img/booth-angle-grey.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/suv-angle-grey.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/spin-1-studio.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/more-truck-red-grey.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/more-suv-white-dark.webp</image:loc></image:image>
     <image:image><image:loc>https://frontlinestudiousa.com/img/wheel-studio.webp</image:loc></image:image>
     <image:image><image:loc>https://frontlinestudiousa.com/img/roof-studio.webp</image:loc></image:image>
   </url>
@@ -16,9 +18,9 @@
   </url>
   <url>
     <loc>https://frontlinestudiousa.com/car-photo-backgrounds/</loc>
-    <image:image><image:loc>https://frontlinestudiousa.com/img/booth-silverado-white.webp</image:loc></image:image>
-    <image:image><image:loc>https://frontlinestudiousa.com/img/booth-silverado-grey.webp</image:loc></image:image>
-    <image:image><image:loc>https://frontlinestudiousa.com/img/booth-silverado-dark.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/suv-angle-white.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/suv-angle-grey.webp</image:loc></image:image>
+    <image:image><image:loc>https://frontlinestudiousa.com/img/suv-angle-dark.webp</image:loc></image:image>
     <image:image><image:loc>https://frontlinestudiousa.com/img/booth-rear-white.webp</image:loc></image:image>
     <image:image><image:loc>https://frontlinestudiousa.com/img/seat-studio.webp</image:loc></image:image>
   </url>

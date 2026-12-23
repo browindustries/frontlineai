@@ -61,6 +61,7 @@ h1 i,h2 i{color:var(--signal);font-style:normal}
 .price{margin-top:16px;color:var(--steel)}.price b{font:800 clamp(64px,7vw,92px)/1 Barlow;color:var(--snow);letter-spacing:-.02em}
 .plan ul{list-style:none;padding:0;margin:24px 0 30px}.plan li{padding:13px 0;border-top:1px solid #3d434c}
 .plan .btn{margin-top:auto}
+@media(min-width:821px){.plans.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.plans.three .plan{padding:clamp(22px,2.4vw,34px)}.plans.three .fit{min-height:3.2em}.plans.three .price{white-space:nowrap}.plans.three .price b{font-size:clamp(46px,5vw,66px)}}
 .split.low{align-items:end}
 .switch{display:inline-flex;margin-top:24px;padding:5px;border-radius:14px;background:var(--graphite)}
 .switch button{border:0;border-radius:10px;min-height:46px;padding:0 20px;font:600 16px Inter,sans-serif;color:var(--steel);background:none;cursor:pointer}.switch button[aria-pressed=true]{background:var(--signal);color:var(--ink)}

@@ -39,9 +39,9 @@
 <section id="choose" hidden>
   <h1>Pick a plan</h1><p class="lead">Pay by the month. Cancel any time.</p>
   <div class="plans three">
-    <article class="plan"><h3>Basic</h3><p class="price"><b>$79</b> a month</p><ul><li><b>8 cars</b> a month included</li><li><b>$10</b> for each car after that</li></ul><button class="btn" data-tier="basic">Choose Basic</button></article>
-    <article class="plan"><h3>Pro</h3><p class="price"><b>$249</b> a month</p><ul><li><b>50 cars</b> a month included</li><li><b>$5</b> for each car after that</li></ul><button class="btn" data-tier="dealership">Choose Pro</button></article>
-    <article class="plan"><h3>Max</h3><p class="price"><b>$599</b> a month</p><ul><li><b>175 cars</b> a month included</li><li><b>$3.50</b> for each car after that</li></ul><button class="btn" data-tier="large">Choose Max</button></article>
+    <article class="plan"><h3>Basic</h3><p class="price"><b>$79</b> a month</p><ul><li><b>8 cars</b> a month included</li><li><b>$10</b> for each car after that</li><li><b>1 login</b> included, <b>$30</b> a month for each extra</li></ul><button class="btn" data-tier="basic">Choose Basic</button></article>
+    <article class="plan"><h3>Pro</h3><p class="price"><b>$249</b> a month</p><ul><li><b>50 cars</b> a month included</li><li><b>$5</b> for each car after that</li><li><b>1 login</b> included, <b>$30</b> a month for each extra</li></ul><button class="btn" data-tier="dealership">Choose Pro</button></article>
+    <article class="plan"><h3>Max</h3><p class="price"><b>$599</b> a month</p><ul><li><b>175 cars</b> a month included</li><li><b>$3.50</b> for each car after that</li><li><b>1 login</b> included, <b>$30</b> a month for each extra</li></ul><button class="btn" data-tier="large">Choose Max</button></article>
   </div>
   <p class="fine">US dollars, before tax. One car is one VIN put in the studio. You can turn extra cars off.</p>
 </section>
@@ -52,8 +52,10 @@
     <p class="price"><b id="used"></b> <span id="of"></span></p><div class="meter"><i id="bar"></i></div><p id="renews" class="fine"></p>
     <label class="check"><input type="checkbox" id="extras"> <span>Allow extra cars at <b id="extra"></b> each</span></label></div>
   <p class="fine">On the iPhone, sign in with this email. Signed up with Google? Tap Forgot password in the app once to choose a password.</p>
-  <h2>Your team</h2><p class="lead">Add an email. They get a link to choose a password, then sign in on their iPhone. The email is titled “Reset your password for Frontline AI”.</p>
-  <form id="add" class="form inline"><label>Email<input name="email" type="email" required autocomplete="off"></label><button class="btn">Add to team</button></form>
+  <h2 id="team">Your team</h2><p class="lead">Every sales associate needs their own login. Add or remove them any time.</p>
+  <div class="card" id="seatcard" hidden><p><b id="seatline"></b></p><p class="fine">Your first login comes with the plan. Each extra one is <b id="seatprice"></b> a month, on your next bill. If you change it mid-month, you pay only for the days used.</p></div>
+  <p class="fine">They get an email titled “Reset your password for Frontline AI”. They choose a password there, then sign in on their iPhone.</p>
+  <form id="add" class="form inline"><label>Email<input name="email" type="email" required autocomplete="off"></label><button class="btn" id="addseat">Add to team</button></form>
   <ul id="people" class="people"></ul>
 </section>
 </main>
@@ -100,10 +102,12 @@ function draw(d){
   var day=s.renews?new Date(s.renews*1000).toLocaleDateString('en-US',{month:'long',day:'numeric'}):'';
   $('renews').textContent=s.status=='past_due'?"Your last payment didn't go through. Update your card under Manage billing. New Studio cars are on hold until then.":s.ending?'Ends '+day+'.':(s.used>s.included?(s.used-s.included)+' extra on your next bill. ':'')+'Renews '+day+'.';
   $('extra').textContent='$'+(s.extra_price/100).toFixed(2);$('extras').checked=d.extras_on;
+  var seat=d.seat_price,extra=d.people.length-1,each='$'+seat/100;$('seatcard').hidden=!seat;$('seatprice').textContent=each;$('addseat').textContent=seat?'Add for '+each+' a month':'Add to team';
+  $('seatline').textContent=extra?extra+' extra login'+(extra>1?'s':'')+': $'+(extra*seat/100).toLocaleString('en-US')+' a month':'1 login, included in your plan';
   var ul=$('people');ul.textContent='';d.people.forEach(function(p){var li=document.createElement('li'),t=document.createElement('span');t.textContent=p.email;li.append(t);
     if(p.email==d.email){var me=document.createElement('span');me.textContent='You';li.append(me)}
     else{var b=document.createElement('button');b.className='link';b.textContent='Remove';b.setAttribute('aria-label','Remove '+p.email);b.onclick=function(){busy(b,function(){return call('/v1/store/people/remove',{email:p.email}).then(draw)})};li.append(b)}ul.append(li)});
-  show('home')}
+  show('home');if(location.hash=='#team')$('team').scrollIntoView()}
 function load(tries){return call('/v1/store').then(function(d){
     if(!d.store.active&&tries>0){note('Finishing up with Stripe…');return new Promise(function(r){setTimeout(r,2000)}).then(function(){return load(tries-1)})}
     note(tries>=0&&!d.store.active?'Your payment is still being confirmed. Reload this page in a minute.':'');draw(d)},

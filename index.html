@@ -109,7 +109,7 @@
   <div class="hero-copy">
     <h1>Lose the lot.<br>Keep the car<i>.</i></h1>
     <p class="lead">Frontline AI is a car photography app for dealerships. Follow the guides on your iPhone and put every car in the same studio. No booth to buy.</p>
-    <div class="cta"><a class="btn" href="/account.html?new">Sign up your dealership</a><a class="btn ghost" href="/try/">Try your own car</a></div>
+    <div class="cta"><a class="btn" href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20demo&body=Dealership%3A%0APhone%3A%0ACars%20per%20month%3A%0ABest%20time%20to%20call%3A">Book a demo</a><a class="btn ghost" href="/try/">Try your own car</a></div>
     <p class="fine">iPhone beta · iOS 18+ · <a href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20dealership%20beta">Ask about access</a></p>
   </div>
   <figure class="booth big">
@@ -123,6 +123,26 @@
   <div hidden class="switch studios" role="group" aria-label="Pick a booth for the photo above"><button type="button" data-hero="white" aria-pressed="false">White</button><button type="button" data-hero="grey" aria-pressed="true">Grey</button><button type="button" data-hero="dark" aria-pressed="false">Dark</button></div>
 </div></section>
 
+<section class="pad why"><div class="wrap">
+  <h2>Three reasons to bring photos in-house<i>.</i></h2>
+  <ul class="reasons">
+    <li><h3>Every car matches</h3><p>The same angles, the same studio and your logo in the same corner. Your listings look like one dealership.</p></li>
+    <li><h3>No waiting on a photographer</h3><p>Shoot a car as soon as it’s clean, any day of the week. Studio works while you walk to the next one.</p></li>
+    <li><h3>Anyone can do it</h3><p>Sales, detail or a new hire. The app shows where to stand and says so when the framing is off.</p></li>
+  </ul>
+  <div class="step wide">
+    <div><h3>Scan the VIN. Match the outline.</h3>
+      <p>The shot list adjusts for trucks, used cars and four-wheel drive, and shows what’s missing before you walk away.</p>
+      <p class="more"><a href="/how-it-works/">See how it works</a></p></div>
+    <div class="phone land"><img loading="lazy" src="/img/app-camera.webp" width="1500" height="690" alt="The app’s camera with a dashed outline over an SUV, a stand map and a distance of 16 feet"></div>
+  </div>
+</div></section>
+
+<section id="setup" class="yellow pad"><div class="wrap split">
+  <h2>Free setup and training.</h2>
+  <p>It comes with every plan. We help you set up your account, your team’s logins and your logo, then train your team to shoot a car from start to finish. Hire someone new? We’ll train them too.</p>
+</div></section>
+
 <section id="car" class="pad dark"><div class="wrap">
   <div class="split low"><h2>One car. One walk around it.</h2>
     <div><p class="lead">A used SUV on a winter lot, shot with an iPhone. Same car, same photos, in the booth you pick.</p>
@@ -131,7 +151,7 @@
     <figure class="swap"><img loading="lazy" class="studio" src="/img/booth-angle-grey.webp" width="1200" height="900" alt="Front driver side angle of the SUV in the booth"><img loading="lazy" class="lot" src="/img/booth-angle-lot.webp" width="1200" height="900" alt="The same angle in the parking lot"></figure>
     <figure class="swap"><img loading="lazy" class="studio" src="/img/booth-rear-grey.webp" width="1200" height="900" alt="Rear of the SUV in the booth"><img loading="lazy" class="lot" src="/img/booth-rear-lot-800.webp" srcset="/img/booth-rear-lot-800.webp 800w, /img/booth-rear-lot.webp 1200w" sizes="(max-width: 560px) calc(100vw - 40px), (min-width: 1220px) 580px, 48vw" width="800" height="600" alt="The same rear photo in the parking lot"></figure>
   </div>
-  <p class="more"><a href="/car-photo-backgrounds/">Compare all three studio backgrounds</a> <a href="/how-it-works/">How it works</a></p>
+  <p class="more"><a href="/car-photo-backgrounds/">Compare all three studio backgrounds</a></p>
 </div></section>
 
 <section class="pad dark"><div class="wrap">
@@ -142,6 +162,24 @@
     <figure><div class="compare" style="--p:50%"><img loading="lazy" src="/img/wheel-studio.webp" width="1000" height="750" alt="Wheel on a studio floor"><img loading="lazy" class="lot" src="/img/wheel-lot.webp" width="1000" height="750" alt="The same wheel on parking lot pavement"><span class="line" aria-hidden="true"><b></b></span><input type="range" min="0" max="100" value="50" hidden aria-label="Original share of the wheel photo"></div><figcaption>Close-ups</figcaption></figure>
     <figure><div class="compare" style="--p:50%"><img loading="lazy" src="/img/roof-studio.webp" width="1000" height="750" alt="Sunroof with the studio above it"><img loading="lazy" class="lot" src="/img/roof-lot.webp" width="1000" height="750" alt="The same sunroof with trees and sky above it"><span class="line" aria-hidden="true"><b></b></span><input type="range" min="0" max="100" value="50" hidden aria-label="Original share of the sunroof photo"></div><figcaption>Sunroofs and glass</figcaption></figure>
   </div>
+</div></section>
+
+<section id="waiting" class="pad"><div class="wrap">
+  <h2>What does a day of waiting cost<i>?</i></h2>
+  <p class="lead">A car with no photos still costs you money every day. Put in your own numbers.</p>
+  <div class="calc" id="delay" hidden>
+    <div class="fields">
+      <label>Used cars a month<input type="number" id="d-cars" min="1" max="9999" value="60" inputmode="numeric"></label>
+      <label>Days sooner online<input type="number" id="d-days" min="1" max="60" value="1" inputmode="numeric"></label>
+      <label>Holding cost per car, per day ($)<input type="number" id="d-cost" min="1" max="999" value="40" inputmode="numeric"></label>
+    </div>
+    <div class="answer" aria-live="polite" aria-atomic="true">
+      <p>Holding cost in those days</p>
+      <p class="price"><b id="d-total"></b> a year</p>
+      <p class="fine" id="d-math"></p>
+    </div>
+  </div>
+  <p class="fine">An estimate from the numbers you enter, not a promise of savings. The starting numbers are only an example. <a href="/pricing/">Compare it with plan prices.</a></p>
 </div></section>
 
 <section class="yellow pad"><div class="wrap split">
@@ -155,13 +193,13 @@
     <details><summary>Which photos should our team take?</summary><p>Start with eight angles around the car, then capture the wheels, wear, seats, dash and cargo space. Use the <a href="/dealership-photo-checklist/">printable dealership photo checklist</a> on your next trade-in.</p></details>
     <details><summary>Can we add our dealership logo?</summary><p>Yes. Add it once in Settings on each iPhone. Frontline puts it in the top right corner when you save to Photos. Your originals stay clean.</p></details>
     <details><summary>How do we upload to vAuto?</summary><p>Save one album per car, then select the photos in vAuto Provision. Your team controls the upload. <a href="/how-it-works/#vauto">See the steps for vAuto.</a></p></details>
-    <details><summary>What does a dealership plan cost?</summary><p>Pro is $249 a month for 50 cars. Max is $599 a month for 175 cars. Both cover your whole team. <a href="/pricing/#estimate">Estimate the cost for your volume.</a></p></details>
+    <details><summary>What does a dealership plan cost?</summary><p>Pro is $249 a month for 50 cars. Max is $599 a month for 175 cars. Both cover your whole team and include free setup and training. <a href="/pricing/#estimate">Estimate the cost for your volume.</a></p></details>
     <details><summary>How do we get the iPhone app?</summary><p>Frontline AI is in beta through TestFlight on iOS 18 or later. <a href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20dealership%20beta">Ask about beta access</a> for your dealership before choosing a paid plan.</p></details>
   </div>
 </div></section>
 <section class="end"><div class="wrap">
   <h2>Put your next car in the booth<i>.</i></h2>
-  <a class="btn" href="/account.html?new">Sign up your dealership</a>
+  <div class="cta"><a class="btn" href="mailto:abrow@onvergehq.com?subject=Frontline%20AI%20demo&body=Dealership%3A%0APhone%3A%0ACars%20per%20month%3A%0ABest%20time%20to%20call%3A">Book a demo</a><a class="btn ghost" href="/account.html?new">Sign up your dealership</a></div>
 </div></section>
 </main>
 
@@ -194,6 +232,15 @@ document.querySelectorAll('.compare input').forEach(input => {
   input.addEventListener('input', compare);
   compare();
 });
+(function(){ // what waiting for photos costs
+  var f=['d-cars','d-days','d-cost'].map(function(i){return document.getElementById(i)}),told=false;
+  function sum(){
+    var v=f.map(function(i){return i.checkValidity()?i.valueAsNumber:NaN}),t=v[0]*v[1]*v[2]*12;
+    document.getElementById('d-total').textContent=isNaN(t)?'–':'$'+t.toLocaleString('en-US');
+    document.getElementById('d-math').textContent=isNaN(t)?'Enter a whole number in each box.':v[0]+' cars × '+v[1]+(v[1]==1?' day':' days')+' × $'+v[2]+' × 12 months'}
+  f.forEach(function(i){i.addEventListener('input',function(){sum();if(!told){told=true;document.dispatchEvent(new CustomEvent('frontline',{detail:'delay_calculator'}))}})});
+  document.getElementById('delay').hidden=false;sum();
+})();
 (function(){ // the hero: pick a booth
   var img=document.getElementById('herostudio'),name=document.getElementById('heroname'),b=document.querySelectorAll('[data-hero]');
   b.forEach(function(x){x.addEventListener('click',function(){img.src='/img/booth-silverado-'+x.dataset.hero+'.webp';img.alt='Blue truck in the '+x.textContent+' studio';name.textContent=x.textContent+' booth';b.forEach(function(y){y.setAttribute('aria-pressed',y==x)})})});

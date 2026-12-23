@@ -74,12 +74,13 @@
     if (loaded && !window['ga-disable-' + ID]) gtag('event', event.detail);
   });
 
-  // The two actions that show a dealer is interested.
+  // The actions that show a dealer is interested.
   document.addEventListener('click', function (event) {
     var link = event.target.closest && event.target.closest('a[href]');
     if (!link || !loaded || window['ga-disable-' + ID]) return;
     var href = link.getAttribute('href');
     if (href.indexOf('/account.html?new') === 0) gtag('event', 'sign_up_click');
+    else if (href.indexOf('AI%20demo') > 0) gtag('event', 'demo_click');
     else if (href.indexOf('mailto:') === 0) gtag('event', 'contact_click');
   });
 })();

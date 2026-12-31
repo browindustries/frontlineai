@@ -1,0 +1,35 @@
+/* The owner's dashboard. Made for a phone first. Figures sit in the site's own type and colors. */
+.admin{font-size:17px}
+.admin main{max-width:760px;padding:32px 0 90px}
+.admin .bar .link{margin-left:auto}
+.admin h1{font-size:clamp(40px,11vw,60px);overflow-wrap:anywhere}
+.admin h2{font-size:26px;margin:44px 0 6px}
+.admin .google{margin-top:30px;min-height:44px}
+.title{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.sums{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:24px;padding:20px 0;border-block:1px solid var(--line)}
+.sums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.sums dt{font-size:14px;line-height:1.35;color:var(--steel)}
+.sums dd{margin:0 0 4px;font:800 38px/1 Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.rows{list-style:none;padding:0}
+.rows>li{border-top:1px solid var(--line)}
+.rows>li:last-child{border-bottom:1px solid var(--line)}
+.line2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;text-decoration:none}
+a.line2:hover b{color:var(--signal)}
+.line2 b{font-weight:600;overflow-wrap:anywhere}
+.line2 span{font-size:15px;line-height:1.4;color:var(--steel)}
+.line2 .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.line2 b.r{font-weight:600}
+.line2 .warn{grid-column:1/-1;color:var(--signal);font-weight:600}
+.admin details{margin-top:44px}
+.admin details .rows{margin-bottom:20px}
+.admin summary{font-size:17px;padding:16px 40px 16px 0}
+.admin summary:after{top:10px}
+.admin .back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px;color:var(--signal);font-weight:600;font-size:16px;text-decoration:none}
+.admin .about{margin-top:12px;color:var(--steel)}
+.admin .alert{margin-top:16px;color:var(--signal);font-weight:600}
+.admin .out{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--signal);font-weight:600;font-size:16px}
+.admin .day{margin:22px 0 8px;font-size:15px;font-weight:600;color:var(--steel)}
+.admin .none{padding:12px 0;color:var(--steel)}
+.admin .more{margin-top:6px}
+.admin.busy #list,.admin.busy #one{opacity:.5}
+@media(max-width:560px){.sums{grid-template-columns:1fr 1fr;gap:18px}.admin main{padding-top:22px}}

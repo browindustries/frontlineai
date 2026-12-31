@@ -40,7 +40,7 @@ def main():
     host = parser.parse_args().host
     base = f"https://{host}"
     assert (DIST / "index.html").is_file(), "Run python3 cloudflare/build.py before checking hosting"
-    urls = {"/" + str(file.relative_to(DIST)).removesuffix("index.html").replace("join.html", "join"): file
+    urls = {"/" + str(file.relative_to(DIST)).removesuffix("index.html").replace("join.html", "join").replace("admin.html", "admin"): file
             for file in DIST.rglob("*") if file.is_file() and file.name not in
             {"_headers", "_redirects", "404.html"}}
     for query in ("?new", "?paid=1"):
@@ -50,9 +50,11 @@ def main():
         status, headers, body = fetch(base + path)
         assert status == 200 and headers.get("CF-Ray"), (path, status, "check Cloudflare routing")
         assert strip_beacon(body) == urls[path].read_bytes(), (path, "different content")
-        if path.startswith(("/account.html", "/join")):
+        if path.startswith(("/account.html", "/join", "/admin")):
             assert "noindex" in headers.get("X-Robots-Tag", ""), path
             assert "no-store" in headers.get("Cache-Control", ""), path
+            if path.startswith("/admin"):
+                assert "script-src 'self'" in headers.get("Content-Security-Policy", ""), path
         elif host == DOMAIN:
             assert "noindex" not in headers.get("X-Robots-Tag", ""), path
 

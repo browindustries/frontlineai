@@ -9,6 +9,10 @@
 - [Photo checklist](dealership-photo-checklist/index.html) works on a phone or a single printed sheet. Only checkmarks are stored in the current browser tab.
 - [Pricing](pricing/index.html) compares the monthly plans, including extra cars. Keep prices in sync with the homepage, the account page and the server.
 
+## Owner's dashboard
+
+`/admin` (`admin.html`, `admin.js`, `admin.css`) shows the owner every account, its team and recent activity. It is not linked from anywhere. The app's server decides who may see it (`docs/admin.md` in the app's repo); the page holds no data of its own. Cars are listed by name, never with photos.
+
 ## Check changes
 
 Run `python3 tests/check_site.py` from the repo root. It checks the sitemap, local links, fragment targets, page metadata and images without running JavaScript. If you add a public page, link to it in the navigation and update both `sitemap.xml` and `llms.txt`. The account and error pages stay out of the sitemap and use `noindex`.

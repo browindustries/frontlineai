@@ -26,9 +26,12 @@ def fetch(url):
 BEACON = re.compile(rb'<script type="module" src="https://static\.cloudflareinsights\.com/[^>]*></script>\n?')
 
 
+BOT_CHECK = re.compile(rb"<script>\(function\(\)\{function c\(\)\{var b=a\.contentDocument.*?</script>\n?", re.S)
+
+
 def strip_beacon(body):
-    """Cloudflare Web Analytics may inject its own script into HTML; it is not part of our build."""
-    return BEACON.sub(b"", body)
+    """Cloudflare's analytics and bot check may inject their own scripts into HTML; they are not part of our build."""
+    return BOT_CHECK.sub(b"", BEACON.sub(b"", body))
 
 
 def main():
@@ -37,7 +40,7 @@ def main():
     host = parser.parse_args().host
     base = f"https://{host}"
     assert (DIST / "index.html").is_file(), "Run python3 cloudflare/build.py before checking hosting"
-    urls = {"/" + str(file.relative_to(DIST)).removesuffix("index.html"): file
+    urls = {"/" + str(file.relative_to(DIST)).removesuffix("index.html").replace("join.html", "join"): file
             for file in DIST.rglob("*") if file.is_file() and file.name not in
             {"_headers", "_redirects", "404.html"}}
     for query in ("?new", "?paid=1"):
@@ -47,7 +50,7 @@ def main():
         status, headers, body = fetch(base + path)
         assert status == 200 and headers.get("CF-Ray"), (path, status, "check Cloudflare routing")
         assert strip_beacon(body) == urls[path].read_bytes(), (path, "different content")
-        if path.startswith("/account.html"):
+        if path.startswith(("/account.html", "/join")):
             assert "noindex" in headers.get("X-Robots-Tag", ""), path
             assert "no-store" in headers.get("Cache-Control", ""), path
         elif host == DOMAIN:

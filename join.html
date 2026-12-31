@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Set up your account | Frontline AI</title>
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a href="/" aria-label="Frontline AI home"><img src="/img/lockup-dark.svg" alt="Frontline AI" class="logo" width="685" height="100"></a>
+</div></header>
+<main class="wrap narrow top">
+  <h1>Set up your account<i>.</i></h1>
+  <div id="phone">
+    <p class="lead">Your dealership invited you to Frontline. Open the app to choose a password and join.</p>
+    <div class="cta"><a class="btn" id="open" href="frontlineai://join">Open the app</a></div>
+    <p>Nothing happens? Install the Frontline app on this iPhone first. Then come back to the email and tap the button again.</p>
+  </div>
+  <div id="desk" hidden>
+    <p class="lead">Open this on your iPhone. In the invitation email on your phone, tap <strong>Set up your account</strong>.</p>
+  </div>
+  <p id="bad" hidden>This link is missing its key. Open it from the invitation email, or ask your manager to send it again.</p>
+</main>
+<script>
+// The key comes after the #, so browsers never send it to a server.
+var key=location.hash.slice(1),ok=/^[A-Za-z0-9._-]{20,200}$/.test(key),open=document.getElementById('open');
+if(ok)open.href='frontlineai://join#'+key;else{document.getElementById('phone').hidden=true;document.getElementById('bad').hidden=false}
+if(ok&&!/iPhone|iPad|iPod/.test(navigator.userAgent)){document.getElementById('phone').hidden=true;document.getElementById('desk').hidden=false}
+</script>
+</body>
+</html>

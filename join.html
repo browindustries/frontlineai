@@ -30,6 +30,8 @@
 var key=location.hash.slice(1),ok=/^[A-Za-z0-9._-]{20,200}$/.test(key),open=document.getElementById('open');
 if(ok)open.href='frontlineai://join#'+key;else{document.getElementById('phone').hidden=true;document.getElementById('bad').hidden=false}
 if(ok&&!/iPhone|iPad|iPod/.test(navigator.userAgent)){document.getElementById('phone').hidden=true;document.getElementById('desk').hidden=false}
+// The email service sends taps through its own address first, so the iPhone lands here instead of in the app: go on by itself.
+else if(ok)setTimeout(function(){location.href=open.href},300);
 </script>
 </body>
 </html>

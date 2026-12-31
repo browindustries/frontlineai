@@ -38,15 +38,15 @@
 <main id="main">
 <section class="pad top"><div class="wrap narrow doc">
 <h1>Frontline AI Privacy Policy</h1>
-<p>Last updated: December 18, 2026</p>
+<p>Last updated: December 31, 2026</p>
 <p>Frontline AI ("the App") is made by <strong>Brow Industries LLC</strong>, an Indiana limited liability company ("we", "us"). It guides dealership staff through a consistent set of vehicle photos. This policy covers the App and our website. It explains what information they use, who receives it, and the choices you have.</p>
 <h2>The short version</h2>
 <ul>
 <li>Your dealership signs up on our website. We keep its name, its team's email addresses, its plan and the VINs it puts in the studio.</li>
-<li>Your photos and cars stay on your phone unless you put a car in the studio.</li>
-<li>If you do, that car's photos go through our server to Google and OpenAI, which make the Studio photos, after you allow it. If your dealership uses its own OpenAI key, they go straight to OpenAI instead.</li>
+<li>When you are signed in to a dealership, the photos you take of its cars are sent to our server by themselves, so its managers and team can see them. They stay there until your dealership deletes them.</li>
+<li>If you put a car in the studio, its photos also go through our server to Google and OpenAI, which make the Studio photos, after you allow it. If your dealership uses its own OpenAI key, they go straight to OpenAI instead.</li>
 <li>Small copies also go through our server to Anthropic, which checks the results and helps with lighting. The App's permission screen names each company before the first photo is sent. In test versions of the App, the Anthropic check is off until you turn it on in Settings.</li>
-<li>We don't keep your photos. Studio pictures made for a car are deleted from our server after about a day.</li>
+<li>We keep your dealership's car photos only for your dealership. We don't sell them or use them for anything else. Working copies made while a car is in the studio are deleted after about a day.</li>
 <li>The free preview on our website sends one car photo to OpenAI. We don't keep it. If you leave your contact details for another, we keep those.</li>
 <li>Each VIN you look up goes to a U.S. government service that returns the year, make and model.</li>
 <li>Stripe takes the payments. We never see a full card number.</li>
@@ -56,9 +56,10 @@
 <li>We don't sell personal information, and we don't share it for cross-context behavioral advertising.</li>
 </ul>
 <h2>1. What you enter</h2>
-<p>During setup the App asks for your dealership's name, its website, the listing tool you use and, optionally, your name. For each car it stores the VIN, the vehicle details you confirm (year, make, model, trim and similar), an optional stock number and the name of the person who shot it. This is stored on your phone. The only part we receive is the VIN of a car you put in the studio through our server. See section 5.</p>
+<p>During setup the App asks for your dealership's name, its website, the listing tool you use and, optionally, your name. For each car it stores the VIN, the vehicle details you confirm (year, make, model, trim and similar), an optional stock number and the name of the person who shot it. This is stored on your phone. We receive the details of the cars you photograph while signed in to a dealership, together with their photos, as described in section 2. If a manager invites you, the dealership's website and listing tool come with the invitation, so you don't have to enter them.</p>
 <h2>2. Camera and photos</h2>
-<p>The App uses the camera to scan a VIN barcode and to take vehicle photos. Photos are stored inside the App on your phone. The App looks at the camera view and at each photo, on the phone, to check that the vehicle is framed correctly and to adjust lighting and glare. This happens entirely on the device. Studio is the one exception, described in section 5.</p>
+<p>The App uses the camera to scan a VIN barcode and to take vehicle photos. Photos are stored inside the App on your phone. The App looks at the camera view and at each photo, on the phone, to check that the vehicle is framed correctly and to adjust lighting and glare. These checks happen on the device.</p>
+<p><strong>Sharing with your dealership.</strong> When you are signed in to a dealership, finished photos are sent to our server, which runs on Google Cloud, without a tap: the photo as you took it, the Studio version if there is one, when it was taken, the car's details and the email address you are signed in with. Your dealership's managers see them in the App, and anyone signed in to your dealership can see and edit them in Frontline Showroom on our website. Location and camera details are removed. Deleting a photo in the App also removes the copy you sent. Deleting a whole car from your phone does not: the dealership keeps its photos until someone there deletes them in Showroom. Cars you photographed before this was added, or for another dealership, are sent only if you tap Send. If your dealership uses its own OpenAI key, photos are sent only when you tap Send.</p>
 <p>When you tap <em>Save to Photos</em>, the App asks for access to your photo library so it can create an album for the car and add that car's photos in order. It uses that access only to add, order and replace its own photos in those albums. It does not read, copy or upload your other photos. Photos may contain whatever is in front of the camera, such as license plates, people or buildings; where they go after they leave the App is up to you.</p>
 <h2>3. Motion sensors</h2>
 <p>The App reads the phone's motion sensors to show a level line and to tell which way the camera is pointing as you walk around a vehicle. This is used on the phone at that moment and is not stored or sent anywhere.</p>
@@ -68,9 +69,9 @@
 <p>Studio rebuilds whole-car photos in a booth and can edit backgrounds, shadows, glass and mirrors in other photos. Your phone checks the final booth image for possible plate text and compares lettering locally. These checks can miss identifying details. It runs only when you start it on a car, and the App asks for your permission before the first photo is sent.</p>
 <ul>
 <li><strong>What Google and OpenAI receive.</strong> OpenAI receives a small copy of the car's photos, to see whether any background shows. Google (its Gemini service) or OpenAI receives larger copies of the photos that need work. For a booth photo, that is a booth preview and the original photo copy, plus lighting instructions. If you add your dealership's logo, OpenAI receives a copy of it to prepare it. The photos show whatever is in the shot, which can include license plates, paperwork or people. Location and camera details are removed first.</li>
-<li><strong>Through our server.</strong> Photos travel through our server, which runs on Google Cloud, and on to Google, OpenAI and Anthropic. The server also receives the VIN, so each car is counted once. It does not store the photos you send. It keeps the pictures they return for about a day, in case your phone loses its connection, and then deletes them.</li>
+<li><strong>Through our server.</strong> Photos travel through our server, which runs on Google Cloud, and on to Google, OpenAI and Anthropic. The server also receives the VIN, so each car is counted once. This step does not store the photos you send. It keeps the pictures they return for about a day, in case your phone loses its connection, and then deletes them. The copies kept for your dealership are described in section 2.</li>
 <li><strong>What Anthropic receives.</strong> Our server forwards small copies of the booth preview, the original and finished pictures, and a set of thumbnails, so Anthropic can suggest lighting adjustments and check Studio photos. Lighting notes may go to Google or OpenAI with the booth edit. The phone removes camera metadata and covers detected faces and text. This may miss people or identifying details. The server uses the VIN to verify the dealership’s access. It does not include the VIN field in that request. It keeps review results for about a day. This check is part of Studio and is covered by the permission you give before the first photo is sent. In test versions of the App it is optional, and you can turn it on or off in Settings. It does not run when you use your own OpenAI key.</li>
-<li><strong>With your dealership's own OpenAI key.</strong> Photos go straight from the phone to OpenAI, under your dealership's account and its terms. Our server doesn't receive the photos or the VIN for those cars. The key is kept in the phone's secure storage and is sent only to OpenAI. Signing out removes it from the phone.</li>
+<li><strong>With your dealership's own OpenAI key.</strong> Photos go straight from the phone to OpenAI, under your dealership's account and its terms. Our server doesn't receive the photos or the VIN for those cars unless you tap Send to share them with your dealership. The key is kept in the phone's secure storage and is sent only to OpenAI. Signing out removes it from the phone.</li>
 </ul>
 <p>We have not opted in to any use of your photos to train models. Google, OpenAI and Anthropic may keep photos for a limited time to check for abuse, or longer where the law or safety requires it. If your dealership uses its own OpenAI key, its own OpenAI settings and terms apply.</p>
 <h3>The free preview on our website</h3>
@@ -93,13 +94,15 @@
 <li><strong>Google Analytics</strong>, only if you accept cookies on our website. It sets cookies and receives the pages you view, the site that sent you, your device and browser details and your approximate location. We have turned off its advertising features. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
 <li><strong>Google Cloud</strong>, which hosts our server and handles sign-in. See the <a href="https://cloud.google.com/terms/cloud-privacy-notice">Google Cloud Privacy Notice</a>.</li>
 <li><strong>Stripe</strong>, which handles payments, as described in section 6. See the <a href="https://stripe.com/privacy">Stripe Privacy Policy</a>.</li>
-<li><strong>Your dealership's managers</strong>, who can see the team's email addresses and how many cars were used.</li>
+<li><strong>Your dealership's managers</strong>, who can see the team's email addresses, how many cars were used, and the photos the team sends with who took each one.</li>
+<li><strong>Brevo</strong>, which delivers the invitation email when a manager adds someone. It receives that person's email address and the dealership's name.</li>
 <li><strong>Whoever you choose</strong>. Photos you save to your photo library, upload to a listing tool or share go where you send them, under that service's own terms. If you use iCloud Photos, Apple stores them in your own iCloud.</li>
 <li><strong>Authorities or others</strong>, when the law requires it or to protect someone's safety.</li>
 </ul>
 <h2>8. Keeping and deleting</h2>
 <ul>
 <li>Cars and photos stay in the App until you delete the car in the App or delete the App. The App reminds you to delete a car once its photos are saved.</li>
+<li>Photos sent to your dealership stay on our server until someone at the dealership deletes them, or the dealership's account is deleted.</li>
 <li>Photos you have saved to your photo library stay there until you delete them in the Photos app.</li>
 <li>Deleting the App removes the cars, photos and dealership details it stored on that phone. Your sign-in is in the phone's Keychain and can remain there. Sign out first to remove it.</li>
 <li>You can delete your login in the App, under Settings, Dealership account. That removes your email address from your dealership and from the sign-in service. If you are the dealership's only manager, its plan stops renewing.</li>

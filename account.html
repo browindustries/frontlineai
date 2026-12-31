@@ -98,9 +98,9 @@ function mode(){var f=$('login');document.querySelector('[data-new]').hidden=!is
 function draw(d){
   document.querySelectorAll('[data-name]').forEach(function(x){x.textContent=d.name});
   var s=d.store;if(!s.active)return show('choose');
-  $('plan').textContent=s.plan+' plan';$('used').textContent=s.used;$('of').textContent='of '+s.included+' cars this month';$('bar').style.width=Math.min(100,s.used/s.included*100)+'%';
+  var perCar=!s.included;$('plan').textContent=perCar?s.plan:s.plan+' plan';$('bar').parentNode.hidden=perCar;$('extras').closest('label').hidden=perCar;$('used').textContent=s.used;$('of').textContent=perCar?(s.used==1?'car':'cars')+' this month, $'+(s.extra_price/100).toFixed(2)+' each':'of '+s.included+' cars this month';$('bar').style.width=Math.min(100,s.used/s.included*100)+'%';
   var day=s.renews?new Date(s.renews*1000).toLocaleDateString('en-US',{month:'long',day:'numeric'}):'';
-  $('renews').textContent=s.status=='past_due'?"Your last payment didn't go through. Update your card under Manage billing. New Studio cars are on hold until then.":s.ending?'Ends '+day+'.':(s.used>s.included?(s.used-s.included)+' extra on your next bill. ':'')+'Renews '+day+'.';
+  $('renews').textContent=s.status=='past_due'?"Your last payment didn't go through. Update your card under Manage billing. New Studio cars are on hold until then.":s.ending?'Ends '+day+'.':perCar?'Next invoice '+day+'.':(s.used>s.included?(s.used-s.included)+' extra on your next bill. ':'')+'Renews '+day+'.';
   $('extra').textContent='$'+(s.extra_price/100).toFixed(2);$('extras').checked=d.extras_on;
   var seat=d.seat_price,extra=d.people.length-1,each='$'+seat/100;$('seatcard').hidden=!seat;$('seatprice').textContent=each;$('addseat').textContent=seat?'Add for '+each+' a month':'Add to team';
   $('seatline').textContent=extra?extra+' extra login'+(extra>1?'s':'')+': $'+(extra*seat/100).toLocaleString('en-US')+' a month':'1 login, included in your plan';

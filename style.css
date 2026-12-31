@@ -274,6 +274,7 @@ main a:not(.btn):hover{color:var(--signal)}
 .site li a{display:inline-flex;align-items:center;min-height:36px}
 .site li a,.foot a,.foot button{color:var(--steel);text-decoration:none}
 .site li a:hover,.foot a:hover,.foot button:hover{color:var(--snow);text-decoration:underline}
+.foot-bottom p a{color:var(--snow);text-underline-offset:.18em}
 .site [aria-current=page]{color:var(--snow)}
 .foot-note{padding:24px 0;font-size:12.5px;line-height:1.65;border-bottom:1px solid var(--line)}
 .foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-top:20px;font-size:13px}

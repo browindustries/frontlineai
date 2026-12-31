@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin">
+<title>Accounts | Frontline AI</title>
+<meta name="theme-color" content="#101216">
+<link rel="icon" href="/img/icon.png">
+<link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script src="/admin.js" defer></script>
+</head>
+<body class="admin">
+<header class="bar"><div class="wrap">
+  <a href="#" aria-label="All accounts"><img src="/img/lockup-dark.svg" alt="Frontline AI" class="logo"></a>
+  <button class="link" id="out" hidden>Sign out</button>
+</div></header>
+<main class="wrap" id="main">
+<p id="note" class="note" role="status" hidden></p>
+<noscript><p class="note">Turn on JavaScript to see your accounts.</p></noscript>
+<section id="enter" hidden>
+  <h1>Accounts</h1>
+  <p class="lead">Only the owner of Frontline can open this page.</p>
+  <div id="google" class="google"></div>
+</section>
+<section id="list" hidden>
+  <div class="title"><h1>Accounts</h1><button class="link" id="again">Refresh</button></div>
+  <dl class="sums" id="sums"></dl>
+  <div id="groups"></div>
+</section>
+<section id="one" hidden></section>
+</main>
+</body>
+</html>

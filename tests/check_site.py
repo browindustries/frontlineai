@@ -79,7 +79,7 @@ def check():
     assert len(listed) == len(set(listed)) and set(listed) == set(pages), listed
     assert f"Sitemap: {BASE}sitemap.xml" in (ROOT / "robots.txt").read_text()
     assert set(re.findall(r"\]\((https://[^)]+)\)", (ROOT / "llms.txt").read_text())) == set(pages)
-    for file in ("account.html", "join.html", "404.html"):
+    for file in ("account.html", "admin.html", "join.html", "404.html"):
         assert "noindex" in Page(ROOT / file).meta["robots"], file
 
     for entry, url in zip(entries, listed):

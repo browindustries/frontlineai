@@ -393,7 +393,7 @@ main a:not(.btn):hover{color:var(--signal)}
 .qa{display:grid;gap:30px}.qa h3{font:600 20px/1.35 Inter,sans-serif;letter-spacing:0}.qa p{margin-top:8px;color:var(--steel)}.dealer-questions{align-items:start}
 .cost{margin-top:36px}
 .tablewrap{overflow-x:auto;margin-top:28px;-webkit-overflow-scrolling:touch}
-table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.45}th,td{padding:16px 20px 16px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}thead th{border-top:0;color:var(--steel);font-size:15px;font-weight:600}tbody th{font-weight:600}tbody tr:last-child>*{border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.45}th,td{padding:16px 20px 16px 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}thead th,thead td{border-top:0}thead th{color:var(--steel);font-size:15px;font-weight:600}tbody th{font-weight:600}tbody tr:last-child>*{border-bottom:1px solid var(--line)}
 .tablewrap.four table{min-width:680px}
 .guide{max-width:780px}.guide section{margin-top:clamp(48px,6vw,76px)}.guide h2{font-size:clamp(32px,3.8vw,46px)}.guide h3{margin-top:30px;font:600 20px/1.35 Inter,sans-serif;letter-spacing:0}.guide p,.guide ul,.guide ol{margin-top:16px}.guide ul,.guide ol:not(.list){padding-left:1.3em}.guide li+li{margin-top:8px}.guide .list{margin-top:30px}.guide .list li{margin:0}.guide a:not(.btn){color:var(--signal)}
 .guide .lead{color:var(--snow)}.guide .fine{margin-top:14px}.sources{font-size:15px;color:var(--steel)}.sources li{overflow-wrap:anywhere}

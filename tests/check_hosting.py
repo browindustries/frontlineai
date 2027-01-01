@@ -50,7 +50,7 @@ def main():
         status, headers, body = fetch(base + path)
         assert status == 200 and headers.get("CF-Ray"), (path, status, "check Cloudflare routing")
         assert strip_beacon(body) == urls[path].read_bytes(), (path, "different content")
-        if path.startswith(("/account.html", "/join", "/admin")):
+        if path.startswith(("/account.html", "/audit.html", "/join", "/admin")):
             assert "noindex" in headers.get("X-Robots-Tag", ""), path
             assert "no-store" in headers.get("Cache-Control", ""), path
             if path.startswith("/admin"):

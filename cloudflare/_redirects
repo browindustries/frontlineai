@@ -1,2 +1,4 @@
 # Preserve the store URLs used in the app and by Stripe.
 /account.html /account 200
+# The private audit page.
+/audit.html /audit 200

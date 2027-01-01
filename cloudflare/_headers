@@ -4,6 +4,10 @@
   X-Robots-Tag: noindex
   Cache-Control: no-store
   Referrer-Policy: no-referrer
+/audit*
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
 # The owner's dashboard. Google's button logs an error when it isn't told which site it is on, so it gets the site's name and nothing more. Only its own script and Google's sign-in may run, and no other site may frame it.
 /admin*
   X-Robots-Tag: noindex

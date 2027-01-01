@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Dealer website check | Frontline AI</title>
+<meta name="theme-color" content="#101216">
+<link rel="icon" href="/img/icon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+#ask{max-width:none}#ask details{color:var(--steel)}#ask summary{min-height:44px;padding:10px 0;cursor:pointer;font-weight:600}#ask details .form{margin-top:6px}
+#ask .check{display:flex;font-weight:400;font-size:16px}#ask .check input{flex:none;width:24px;height:24px;min-height:0;margin:0;padding:0}
+.run{margin-top:16px;padding:20px 22px;border-radius:16px;background:var(--graphite)}
+.run h3{margin:0;font-size:20px;overflow-wrap:anywhere}.run p{margin-top:6px;color:var(--steel);font-size:16px}
+.run .row{flex-wrap:wrap}.run .acts{display:flex;gap:18px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px;margin-top:14px}.facts b{display:block;font-size:20px;color:var(--snow)}.facts span{font-size:14px;color:var(--steel)}
+.meter.busy i{width:35%;animation:go 1.6s ease-in-out infinite alternate}@keyframes go{to{margin-left:65%}}
+@media(prefers-reduced-motion:reduce){.meter.busy i{animation:none}}
+.steps{margin:0 0 14px;padding-left:22px;font-size:16px;line-height:1.5}.steps li{margin-top:6px}#ask input[type=file]{padding:12px}
+.sheet{margin-top:16px;width:100%;height:auto;border-radius:8px;background:#fff}
+</style>
+</head>
+<body class="account">
+<header class="bar"><div class="wrap">
+  <a href="/" aria-label="Frontline AI home"><img src="/img/lockup-dark.svg" alt="Frontline AI" class="logo"></a>
+  <button class="link" id="out" hidden>Sign out</button>
+</div></header>
+<main class="wrap narrow" id="main">
+<p id="note" class="note" role="status" hidden></p>
+<noscript><p class="note">Turn on JavaScript to use this page.</p></noscript>
+
+<section id="enter" hidden>
+  <h1>Sign in</h1>
+  <form id="login" class="form">
+    <label>Name<input name="user" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn">Sign in</button>
+  </form>
+</section>
+
+<section id="home" hidden>
+  <h1>Check a dealer</h1>
+  <p class="lead">Paste their website. You get a one-page report in a few minutes.</p>
+  <form id="ask" class="form">
+    <label>Dealer’s website<input name="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="dealername.com" required maxlength="300"></label>
+    <label class="check"><input type="checkbox" name="photos_ok"> <span>The dealer said I can use their photos. Add three of their cars in the Studio.</span></label>
+    <details id="byhand"><summary>Site blocked? Use screenshots</summary>
+      <ol class="steps">
+        <li>Open their website on your phone, the normal way.</li>
+        <li>Screenshot the home page.</li>
+        <li>Open their car list. Screenshot, scroll, repeat. Get 10 or more cars, each photo fully on the screen.</li>
+        <li>For Studio samples: open four or five cars and tap a photo that shows the whole car, with no banner on it. Screenshot each.</li>
+        <li>Pick them all here. Up to 30.</li>
+      </ol>
+      <div class="form"><label>Your screenshots<input name="shots" type="file" accept="image/*" multiple></label>
+      <label>Cars they list in all<input name="listed" type="number" inputmode="numeric" min="1" max="20000" placeholder="If their site says, like 48 vehicles"></label></div>
+    </details>
+    <details><summary>More options</summary><div class="form">
+      <label>Cars they sell a month<input name="sold" type="number" inputmode="numeric" min="1" max="5000" placeholder="Makes the dollar estimate better"></label>
+      <label>Address of their car list<input name="inventory" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Only if it isn’t found by itself" maxlength="600"></label>
+    </div></details>
+    <button class="btn">Make the one-pager</button>
+  </form>
+  <h2>Your reports</h2>
+  <p id="none" class="lead" hidden>None yet.</p>
+  <p id="waking" class="lead" role="status" hidden>Loading your reports…</p>
+  <div id="runs"></div>
+</section>
+</main>
+<script>
+(function(){
+var LOCAL=/^(localhost|127\.)/.test(location.hostname),API=LOCAL?'http://127.0.0.1:8791':'https://audit-234455723503.us-central1.run.app';
+var $=function(i){return document.getElementById(i)},keep=localStorage,timer,cards={};
+function note(t){$('note').hidden=!t;$('note').textContent=t||'';if(t)$('note').scrollIntoView({block:'center'})}
+function show(id){$('enter').hidden=id!='enter';$('home').hidden=id!='home';$('out').hidden=id=='enter'||LOCAL}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function leave(){clearTimeout(timer);keep.removeItem('audit');show('enter')}
+function call(path,body){
+  return fetch(API+path,{method:body?'POST':'GET',headers:Object.assign({'Content-Type':'application/json'},keep.getItem('audit')?{Authorization:'Bearer '+keep.getItem('audit')}:{}),body:body?JSON.stringify(body):undefined})
+  .catch(function(){throw Error('No connection. Try again.')})
+  .then(function(r){if(r.ok)return r;
+    return r.json().catch(function(){return{}}).then(function(d){var e=Error(typeof d.detail=='string'?d.detail:r.status==422?'Check that and try again.':'Something went wrong. Try again in a few minutes.');e.out=r.status==401;throw e})})}
+function trouble(e){if(e.out)leave();note(e.message)}
+function busy(b,work){if(b.disabled)return;b.disabled=true;note('');work().catch(trouble).then(function(){b.disabled=false})}
+function money(n){return '$'+n.toLocaleString('en-US')}
+function get(c,name){return call('/v1/audits/'+c.id+'/'+name).then(function(r){return r.blob()}).then(function(b){return URL.createObjectURL(b)})}
+function card(c){
+  var box=el('article','run'),f=c.found,row=el('div','row');row.append(el('h3','',f?f.name:c.host),el('span','fine',new Date(c.started).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})));box.append(row);
+  if(c.state=='working'){box.append(el('p','',c.stage+'…'));var m=el('div','meter busy');m.append(el('i'));box.append(m)}
+  if(c.state=='failed'){box.append(el('p','',c.message));
+    if(!c.shots){var hand=el('button','link','Use screenshots');hand.onclick=function(){$('ask').url.value=c.host;$('byhand').open=true;$('byhand').scrollIntoView({behavior:'smooth',block:'center'})};box.append(hand)}}
+  if(c.state=='done'){
+    box.append(el('p','',c.host));var g=el('div','facts');
+    [[f.match+' of 100','Photos match'],[f.high?(f.low==f.high?money(f.high):money(f.low)+' to '+money(f.high)):'$0','Estimated cost a month'],[f.verdict,'Website, '+f.website+' of 10']].concat(c.studio=='none'?[]:[[f.samples+'','Studio photos']]).forEach(function(x){var d=el('div');d.append(el('b','',x[0]),el('span','',x[1]));g.append(d)});box.append(g);
+    if(c.studio!='none'&&f.samples<3)box.append(el('p','',f.samples+' of 3 Studio photos passed our checker, so only those are on the page.'));
+    var acts=el('div','acts'),look=el('button','link','See it'),save=el('button','link','Download PDF'),img;
+    look.onclick=function(){if(img){img.remove();img=null;look.textContent='See it';return}busy(look,function(){return get(c,'one-pager.png').then(function(u){img=el('img','sheet');img.alt='One-page report for '+f.name;img.src=u;box.append(img);look.textContent='Hide it'})})};
+    save.onclick=function(){busy(save,function(){return get(c,'one-pager.pdf').then(function(u){var a=el('a');a.href=u;a.download=c.host+' website check.pdf';document.body.append(a);a.click();a.remove()})})};
+    acts.append(look,save);box.append(acts)}
+  return box}
+// Small enough to send, and always a JPEG, whatever the phone saved.
+function shrink(file){return new Promise(function(ok,no){var img=new Image(),u=URL.createObjectURL(file);
+  img.onerror=function(){URL.revokeObjectURL(u);no(Error('“'+file.name+'” can’t be opened. Pick another picture.'))};
+  img.onload=function(){var k=Math.min(1,2600/Math.max(img.width,img.height)),c=el('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);var d=c.toDataURL('image/jpeg',.85).split(',')[1];c.width=0;ok(d)};img.src=u})}
+function pictures(files){var out=[];return files.reduce(function(p,f){return p.then(function(){return shrink(f)}).then(function(d){out.push(d)})},Promise.resolve()).then(function(){
+  if(out.join('').length>30e6)throw Error('That’s too much to send at once. Pick fewer screenshots.');return out})}
+function load(){clearTimeout(timer);return call('/v1/audits').then(function(r){return r.json()}).then(function(list){
+  $('waking').hidden=true;$('none').hidden=!!list.length;
+  // Only cards that changed are redrawn, so an open report stays open.
+  list.forEach(function(c){var was=cards[c.id],now=c.state+c.stage;if(was&&was.now==now){$('runs').append(was.box);return}var box=card(c);if(was)was.box.remove();cards[c.id]={now:now,box:box};$('runs').append(box)});
+  if(list.some(function(c){return c.state=='working'}))timer=setTimeout(function(){load().catch(function(e){if(e.out)trouble(e);else timer=setTimeout(load,15000)})},5000)})}
+$('ask').onsubmit=function(ev){ev.preventDefault();var f=this;busy(f.querySelector('button'),function(){
+  var files=[].slice.call(f.shots.files);if(files.length>30)return Promise.reject(Error('Pick up to 30 screenshots.'));
+  note(files.length?'Sending '+files.length+' screenshots. Keep this page open.':'Starting…');
+  return pictures(files).then(function(shots){return call('/v1/audits',{url:f.url.value.trim(),inventory:f.inventory.value.trim(),sold:f.sold.value?+f.sold.value:null,photos_ok:f.photos_ok.checked,shots:shots,listed:shots.length&&f.listed.value?+f.listed.value:null})})
+  .then(function(){note('');f.reset();$('byhand').open=false;return load()})})};
+$('login').onsubmit=function(ev){ev.preventDefault();var f=this;busy(f.querySelector('button'),function(){
+  note('Signing in…');
+  return call('/v1/login',{name:f.user.value,password:f.password.value}).then(function(r){return r.json()}).then(function(d){f.reset();keep.setItem('audit',d.token);note('');open(4)})})};
+$('out').onclick=function(){note('');leave()};
+// The server sleeps when nobody uses it and takes a few seconds to wake. The form is there at once, and the list keeps trying.
+function open(left){show('home');$('waking').hidden=false;return load().catch(function(e){
+  if(e.out||!left){$('waking').hidden=true;return trouble(e)}
+  return new Promise(function(ok){setTimeout(ok,3000)}).then(function(){return open(left-1)})})}
+if(LOCAL||keep.getItem('audit'))open(4);else{show('enter');fetch(API+'/health').catch(function(){})}
+})();
+</script>
+</body>
+</html>

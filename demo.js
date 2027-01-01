@@ -6,12 +6,12 @@
   if (!forms.length) return;
 
   forms.forEach(function (form) {
-    var status = form.querySelector('.status'), button = form.querySelector('button'), token = '', widget = null, asked = false, waiting = false, busy = false;
+    var status = form.querySelector('.status'), button = form.querySelector('button'), token = '', widget = null, asked = false, waiting = false, busy = false, failed = false, timer;
     form.hidden = false;
     form.parentNode.querySelector('.demo-plain').hidden = true;
 
     function say(text) { status.textContent = text; }
-    function stuck() { waiting = false; say('The person check didn’t load. Please email us with the link below.'); }
+    function stuck() { clearTimeout(timer); waiting = false; say('The person check didn’t load. Please email us with the link below.'); }
 
     function check() {
       if (asked) return;
@@ -20,7 +20,7 @@
         widget = turnstile.render(form.querySelector('.human'), { sitekey: SITEKEY, theme: 'dark', appearance: 'interaction-only',
           callback: function (value) { token = value; if (waiting) send(); },
           'expired-callback': function () { token = ''; },
-          'error-callback': function () { if (waiting) stuck(); } });
+          'error-callback': function () { failed = true; if (waiting) stuck(); } });
       }
       if (window.turnstile) return draw();
       var script = document.createElement('script');
@@ -40,8 +40,13 @@
     });
 
     function send() {
-      if (!token) { waiting = true; say('Checking you’re a person…'); return; }
-      waiting = false; busy = true; button.disabled = true;
+      if (!token) {
+        if (failed && widget !== null) { failed = false; turnstile.reset(widget); }
+        waiting = true; say('Checking you’re a person…');
+        clearTimeout(timer); timer = setTimeout(stuck, 30000);
+        return;
+      }
+      clearTimeout(timer); waiting = false; busy = true; button.disabled = true;
       say('Sending…');
       var body = new FormData(form), from = '';
       try { if (document.referrer && new URL(document.referrer).hostname !== location.hostname) from = ' from ' + new URL(document.referrer).hostname; } catch (e) {}
@@ -56,7 +61,9 @@
         say('We couldn’t send that. Check your connection and try again, or email us with the link below.');
       }).then(function () {
         busy = false; button.disabled = false; token = '';
-        if (widget !== null && form.isConnected) turnstile.reset(widget);
+        if (!form.isConnected) return;
+        button.focus();
+        if (widget !== null) turnstile.reset(widget);
       });
     }
 

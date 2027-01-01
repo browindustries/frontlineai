@@ -2,7 +2,7 @@
 
 > Frontline AI is an iPhone car photo app for car dealerships across the United States, made by Brow Industries LLC. It guides 46 to 52 shots per car, puts the car in a White, Grey or Dark photo studio inside and out, adds the dealership's logo and saves one album per car in listing order. Plans start at $79 a month for 8 cars, with no setup fee, no contract, and free setup and training. Demos are free.
 
-Limits: iPhone only, iOS 18 or later, in beta. Uploading to vAuto Provision or another listing tool is done by hand. Studio can change details of a car, so dealerships compare each photo with the original. It does not make video or 360 spins.
+Limits: iPhone only, iOS 18 or later, in beta. Uploading to vAuto Provision or another listing tool is done by hand, from the iPhone or from a computer through Frontline Showroom. Studio can change details of a car, so dealerships compare each photo with the original. It does not make video or 360 spins.
 
 ## Product
 

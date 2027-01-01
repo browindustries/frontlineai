@@ -1,6 +1,7 @@
 """Check the public site as a crawler that does not run JavaScript."""
 import json
 import re
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -73,6 +74,10 @@ def check():
     pages = {urljoin(BASE, p.parent.relative_to(ROOT).as_posix() + "/"): Page(p)
              for p in ROOT.rglob("index.html")
              if p.relative_to(ROOT).parts[0] not in {"dist", "node_modules", ".wrangler"}}
+    sys.path.insert(0, str(ROOT / "partials"))
+    import stamp
+    for file in stamp.pages():
+        assert stamp.stamped(file, file.read_text()) == file.read_text(), f"{file}: run python3 partials/stamp.py"
     sitemap = ElementTree.parse(ROOT / "sitemap.xml")
     entries = sitemap.findall("s:url", NS)
     listed = [entry.findtext("s:loc", namespaces=NS) for entry in entries]

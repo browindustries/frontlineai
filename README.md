@@ -13,6 +13,11 @@
 
 `/admin` (`admin.html`, `admin.js`, `admin.css`) shows the owner every account, its team and recent activity. It is not linked from anywhere. The app's server decides who may see it (`docs/admin.md` in the app's repo); the page holds no data of its own. Cars are listed by name, never with photos.
 
+- [Features](features/index.html), [small lots](used-car-lots/index.html) and the guides each answer one question dealers search for. Keep it to a few strong pages: no city pages, and no second page for the same question.
+- [Free demo](demo/index.html) and the home page share one form. It posts to `/v1/demo/request` on the app's server, which saves the request and emails the owner.
+
+The header, footer and demo form live in `partials/`. Change them there and run `python3 partials/stamp.py`. Numbers from other companies carry a link and a year. Don't claim to be the cheapest or the only one.
+
 ## Check changes
 
 Run `python3 tests/check_site.py` from the repo root. It checks the sitemap, local links, fragment targets, page metadata and images without running JavaScript. If you add a public page, link to it in the navigation and update both `sitemap.xml` and `llms.txt`. The account and error pages stay out of the sitemap and use `noindex`.

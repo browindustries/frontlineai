@@ -80,7 +80,7 @@
     if (!link || !loaded || window['ga-disable-' + ID]) return;
     var href = link.getAttribute('href');
     if (href.indexOf('/account.html?new') === 0) gtag('event', 'sign_up_click');
-    else if (link.dataset.mail === 'Frontline AI demo') gtag('event', 'demo_click');
+    else if (href.indexOf('/demo/') === 0 || link.dataset.mail === 'Frontline AI demo') gtag('event', 'demo_click');
     else if (link.dataset.mail) gtag('event', 'contact_click');
   });
 })();

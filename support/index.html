@@ -24,18 +24,39 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ContactPage",
-  "@id": "https://frontlinestudiousa.com/support/#page",
-  "url": "https://frontlinestudiousa.com/support/",
-  "name": "Dealer Support and iPhone Beta Access | Frontline AI",
-  "description": "Get help with Frontline AI beta access, signing in, managing your dealership plan, reviewing studio photos and saving vehicle albums on iPhone.",
-  "inLanguage": "en-US",
-  "isPartOf": {
-    "@id": "https://frontlinestudiousa.com/#website"
-  },
-  "about": {
-    "@id": "https://frontlinestudiousa.com/#app"
-  }
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "https://frontlinestudiousa.com/support/#page",
+      "url": "https://frontlinestudiousa.com/support/",
+      "name": "Dealer Support and iPhone Beta Access | Frontline AI",
+      "description": "Get help with Frontline AI beta access, signing in, managing your dealership plan, reviewing studio photos and saving vehicle albums on iPhone.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://frontlinestudiousa.com/#website"
+      },
+      "about": {
+        "@id": "https://frontlinestudiousa.com/#app"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Frontline AI",
+          "item": "https://frontlinestudiousa.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Support",
+          "item": "https://frontlinestudiousa.com/support/"
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -43,12 +64,12 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap">
   <a href="/" aria-label="Frontline AI home"><img src="/img/lockup-dark.svg" alt="Frontline AI" class="logo" width="685" height="100"></a>
-  <nav class="main-nav" aria-label="Main"><a href="/how-it-works/">How it works</a><a href="/car-photo-backgrounds/">Studios</a><a href="/try/">Try your car</a><a href="/pricing/">Pricing</a><a href="/dealership-photo-checklist/">Checklist</a><a href="/support/" aria-current="page">Support</a></nav>
-  <a class="in" href="/account.html">Sign in</a><a class="btn small" href="/account.html?new">Sign up</a>
+  <nav class="main-nav" aria-label="Main"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/car-photo-backgrounds/">Studios</a><a href="/pricing/">Pricing</a><a href="/try/">Try a photo</a></nav>
+  <a class="in" href="/account.html">Sign in</a><a class="btn small" href="/demo/">Free demo</a>
   <button class="menu-btn" type="button" popovertarget="menu" aria-label="Menu"><i></i></button>
   <div class="menu" id="menu" popover>
-    <nav aria-label="Menu"><a href="/how-it-works/">How it works</a><a href="/car-photo-backgrounds/">Studio backgrounds</a><a href="/try/">Try your own car</a><a href="/pricing/">Pricing</a><a href="/dealership-photo-checklist/">Photo checklist</a><a href="/support/" aria-current="page">Help and support</a></nav>
-    <div class="menu-end"><a class="btn" href="/account.html?new">Sign up your dealership</a><a class="btn ghost" href="/account.html">Sign in</a><p><a href="https://onvergehq.com/contact" data-mail="Frontline AI">Contact us</a></p></div>
+    <nav aria-label="Menu"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/car-photo-backgrounds/">Studio backgrounds</a><a href="/pricing/">Pricing</a><a href="/try/">Try a photo free</a><a href="/dealership-photo-checklist/">Photo checklist</a><a href="/support/" aria-current="page">Help and support</a></nav>
+    <div class="menu-end"><a class="btn" href="/demo/">Get a free demo</a><a class="btn ghost" href="/account.html">Sign in</a><p><a href="https://onvergehq.com/contact" data-mail="Frontline AI">Contact us</a></p></div>
   </div>
 </div></header>
 
@@ -59,17 +80,17 @@
   <div class="cta"><a class="btn" href="https://onvergehq.com/contact" data-mail="Frontline AI support">Email support</a><a class="btn ghost" href="/account.html">Dealer sign in</a></div>
   <div class="help doc">
   <section><h2>Getting the app</h2>
-  <p>Frontline AI is in beta for iPhones running iOS 18 or later. <a href="https://onvergehq.com/contact" data-mail="Frontline AI dealership beta">Ask about beta access</a> before you pay for a <a href="/pricing/">dealership plan</a>. You’ll need a TestFlight invite to install the app.</p></section>
+  <p>Frontline AI is in beta for iPhones running iOS 18 or later. <a href="/demo/">Ask for a free demo</a> before you pay for a <a href="/pricing/">dealership plan</a>. We’ll send you an install link for TestFlight, Apple’s app for betas.</p></section>
   <section><h2>Setup and training</h2>
   <p>Both are free with every plan. We help you add logins and your logo, then train your team on a real car. <a href="https://onvergehq.com/contact" data-mail="Frontline AI training">Set up a training</a> for a new dealership or a new hire.</p></section>
   <section><h2>Signing in</h2>
-  <p>Your manager adds your email on the website. You get an email titled “Reset your password for Frontline AI”. Choose a password there, then sign in on your iPhone with that email.</p>
+  <p>Your manager adds your email in the app or on the website. You get an email with a link to set up your account. Open it on the iPhone that has the app, then choose a password. The link works once, for 7 days. If it runs out, ask your manager to send it again.</p>
   <p>Forgot it? Tap Forgot password in the app or on the <a href="/account.html">sign-in page</a>. Signed up your dealership with Google? Tap Forgot password once to choose a password for the app.</p></section>
   <section><h2>Your plan and bills</h2>
-  <p>Managers can add or remove logins any time on the <a href="/account.html#team">dealership page</a>. The first login comes with the plan and each extra one is $30 a month, billed by the day if you change it mid-month.</p>
+  <p>Managers can add logins in the app, and add or remove them on the <a href="/account.html#team">dealership page</a>. The first login comes with the plan and each extra one is $30 a month, billed by the day if you change it mid-month.</p>
   <p>Tap Manage billing there to change plans, update a card, get receipts or cancel. A bigger plan starts right away. A smaller one starts when your paid month ends. If you cancel, you keep the month you paid for.</p></section>
   <section><h2>Studio photos</h2>
-  <p>Whole-car photos are rebuilt in the booth. If one doesn't look right, tap Redo, or keep the photo you shot. Originals are always saved on the iPhone.</p></section>
+  <p>Studio can change details, so compare each photo with your original. If one doesn't look right, tap Redo, or keep the photo you shot. Originals are always saved on the iPhone.</p></section>
   <section><h2>Photos saved without an album</h2>
   <p>With add-only access, the pictures go into your iPhone library. Allow full Photos access for Frontline AI, then save the car again to get its own album. <a href="/how-it-works/#vauto">See how to upload to vAuto Provision.</a></p></section>
   <section><h2>Deleting your login</h2>
@@ -78,7 +99,7 @@
 </div></section>
 <section class="end"><div class="wrap">
   <h2>New to Frontline AI?</h2>
-  <div class="cta"><a class="btn" href="https://onvergehq.com/contact" data-mail="Frontline AI demo" data-body="Dealership:|Phone:|Cars per month:|Best time to call:">Book a demo</a><a class="btn ghost" href="/account.html?new">Sign up your dealership</a></div>
+  <div class="cta"><a class="btn" href="/demo/">Get a free demo</a><a class="btn ghost" href="/account.html?new">Sign up your dealership</a></div>
 </div></section>
 </main>
 
@@ -86,13 +107,13 @@
   <div class="foot-top">
     <div class="foot-brand">
       <a href="/" aria-label="Frontline AI home"><img src="/img/lockup-dark.svg" alt="Frontline AI" width="685" height="100"></a>
-      <p>Studio-quality vehicle photography for dealerships, shot on iPhone.</p>
-      <a class="btn small" href="/account.html?new">Sign up your dealership</a>
+      <p>The iPhone car photo app for dealerships across the United States.</p>
+      <a class="btn small" href="/demo/">Get a free demo</a>
     </div>
     <nav class="foot-cols" aria-label="Footer">
-      <div><h2>Product</h2><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/try/">Try your own car</a></li><li><a href="/car-photo-backgrounds/">Studio backgrounds</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
-      <div><h2>Resources</h2><ul><li><a href="/dealership-photo-checklist/">Photo checklist</a></li><li><a href="/how-it-works/#vauto">Upload to vAuto</a></li><li><a href="/support/" aria-current="page">Help and support</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="https://browindustries.dev/">BROW Industries</a></li><li><a href="https://onvergehq.com/contact">Contact us</a></li><li><a href="/account.html">Dealer sign in</a></li></ul></div>
+      <div><h2>Product</h2><ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/car-photo-backgrounds/">Studio backgrounds</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/used-car-lots/">For small lots</a></li><li><a href="/try/">Try a photo free</a></li></ul></div>
+      <div><h2>Guides</h2><ul><li><a href="/get-used-cars-online-faster/">Get cars online faster</a></li><li><a href="/dealership-photography-cost/">What photos cost</a></li><li><a href="/dealership-photo-booth/">Photo booth or app</a></li><li><a href="/how-many-car-photos/">How many photos to post</a></li><li><a href="/dealership-photo-checklist/">Photo checklist</a></li><li><a href="/how-it-works/#vauto">Upload to vAuto</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/support/" aria-current="page">Help and support</a></li><li><a href="https://onvergehq.com/contact" data-mail="Frontline AI">Contact us</a></li><li><a href="/account.html?new">Sign up</a></li><li><a href="/account.html">Dealer sign in</a></li><li><a href="https://browindustries.dev/">BROW Industries</a></li></ul></div>
     </nav>
   </div>
   <p class="foot-note">Studio photos on this site were made with Frontline AI from photos taken on a real lot. vAuto and Provision are trademarks of Cox Automotive. Frontline AI is not affiliated with or endorsed by Cox Automotive.</p>

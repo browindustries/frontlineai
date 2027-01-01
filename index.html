@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Car Photography App for Dealerships | Frontline AI</title>
-<meta name="description" content="Guide every vehicle photo on iPhone, replace the lot with a studio background and save a listing-ready album. Compare real dealership photos and pricing.">
+<title>Car Dealer Photo App: Studio Photos From Your Lot | Frontline AI</title>
+<meta name="description" content="The iPhone photo app for car dealerships. Guided shots, studio backgrounds inside and out, and albums in listing order. From $79 a month, with a free demo.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://frontlinestudiousa.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Frontline AI">
-<meta property="og:title" content="Car Photography App for Dealerships | Frontline AI">
-<meta property="og:description" content="Guide every vehicle photo on iPhone, replace the lot with a studio background and save a listing-ready album. Compare real dealership photos and pricing.">
+<meta property="og:title" content="Car Dealer Photo App: Studio Photos From Your Lot | Frontline AI">
+<meta property="og:description" content="The iPhone photo app for car dealerships. Guided shots, studio backgrounds inside and out, and albums in listing order. From $79 a month, with a free demo.">
 <meta property="og:url" content="https://frontlinestudiousa.com/">
 <meta property="og:image" content="https://frontlinestudiousa.com/img/share.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -30,7 +30,16 @@
       "@type": "Organization",
       "@id": "https://frontlinestudiousa.com/#publisher",
       "name": "Brow Industries LLC",
-      "url": "https://browindustries.dev/"
+      "url": "https://browindustries.dev/",
+      "legalName": "Brow Industries LLC"
+    },
+    {
+      "@type": "Brand",
+      "@id": "https://frontlinestudiousa.com/#brand",
+      "name": "Frontline AI",
+      "url": "https://frontlinestudiousa.com/",
+      "logo": "https://frontlinestudiousa.com/img/icon.png",
+      "description": "Car photo app for dealerships across the United States."
     },
     {
       "@type": "WebSite",
@@ -39,10 +48,14 @@
       "name": "Frontline AI",
       "publisher": {
         "@id": "https://frontlinestudiousa.com/#publisher"
+      },
+      "alternateName": "Frontline AI car photo app",
+      "about": {
+        "@id": "https://frontlinestudiousa.com/#brand"
       }
     },
     {
-      "@type": "SoftwareApplication",
+      "@type": "MobileApplication",
       "@id": "https://frontlinestudiousa.com/#app",
       "name": "Frontline AI",
       "url": "https://frontlinestudiousa.com/",
@@ -51,7 +64,7 @@
       "publisher": {
         "@id": "https://frontlinestudiousa.com/#publisher"
       },
-      "description": "iPhone photography app for car dealerships with guided vehicle shots, studio backgrounds and ordered photo albums. Available in beta.",
+      "description": "iPhone car photo app for dealerships in the United States. Guided vehicle shots, White, Grey and Dark studio backgrounds, and photo albums in listing order. In beta.",
       "image": "https://frontlinestudiousa.com/img/suv-angle-grey.webp",
       "screenshot": "https://frontlinestudiousa.com/img/app-ghost.webp",
       "offers": [
@@ -61,7 +74,13 @@
           "url": "https://frontlinestudiousa.com/pricing/#basic",
           "price": 79,
           "priceCurrency": "USD",
-          "description": "8 cars per month and one login, for small dealerships."
+          "description": "8 cars per month and one login, for small dealerships.",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 79,
+            "priceCurrency": "USD",
+            "unitCode": "MON"
+          }
         },
         {
           "@type": "Offer",
@@ -69,7 +88,13 @@
           "url": "https://frontlinestudiousa.com/pricing/#pro",
           "price": 249,
           "priceCurrency": "USD",
-          "description": "50 cars per month and one login."
+          "description": "50 cars per month and one login.",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 249,
+            "priceCurrency": "USD",
+            "unitCode": "MON"
+          }
         },
         {
           "@type": "Offer",
@@ -77,16 +102,44 @@
           "url": "https://frontlinestudiousa.com/pricing/#max",
           "price": 599,
           "priceCurrency": "USD",
-          "description": "175 cars per month and one login."
+          "description": "175 cars per month and one login.",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": 599,
+            "priceCurrency": "USD",
+            "unitCode": "MON"
+          }
         }
+      ],
+      "alternateName": "Frontline AI car photo app for dealerships",
+      "applicationSubCategory": "Car photography for dealerships",
+      "brand": {
+        "@id": "https://frontlinestudiousa.com/#brand"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "Car dealerships",
+        "geographicArea": {
+          "@type": "Country",
+          "name": "United States"
+        }
+      },
+      "featureList": [
+        "VIN scan",
+        "46 to 52 guided shots",
+        "White, Grey and Dark studio backgrounds",
+        "Interior and close-up studio photos",
+        "Dealership logo",
+        "Albums in listing order",
+        "Team photos for managers"
       ]
     },
     {
       "@type": "WebPage",
       "@id": "https://frontlinestudiousa.com/#page",
       "url": "https://frontlinestudiousa.com/",
-      "name": "Car Photography App for Dealerships | Frontline AI",
-      "description": "Guide every vehicle photo on iPhone, replace the lot with a studio background and save a listing-ready album. Compare real dealership photos and pricing.",
+      "name": "Car Dealer Photo App: Studio Photos From Your Lot | Frontline AI",
+      "description": "The iPhone photo app for car dealerships. Guided shots, studio backgrounds inside and out, and albums in listing order. From $79 a month, with a free demo.",
       "inLanguage": "en-US",
       "isPartOf": {
         "@id": "https://frontlinestudiousa.com/#website"
@@ -102,13 +155,13 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap">
-  <a href="/" aria-label="Frontline AI home"><img src="/img/lockup-dark.svg" alt="Frontline AI" class="logo" width="685" height="100"></a>
-  <nav class="main-nav" aria-label="Main"><a href="/how-it-works/">How it works</a><a href="/car-photo-backgrounds/">Studios</a><a href="/try/">Try your car</a><a href="/pricing/">Pricing</a><a href="/dealership-photo-checklist/">Checklist</a><a href="/support/">Support</a></nav>
-  <a class="in" href="/account.html">Sign in</a><a class="btn small" href="/account.html?new">Sign up</a>
+  <a href="/" aria-label="Frontline AI home" aria-current="page"><img src="/img/lockup-dark.svg" alt="Frontline AI" class="logo" width="685" height="100"></a>
+  <nav class="main-nav" aria-label="Main"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/car-photo-backgrounds/">Studios</a><a href="/pricing/">Pricing</a><a href="/try/">Try a photo</a></nav>
+  <a class="in" href="/account.html">Sign in</a><a class="btn small" href="/demo/">Free demo</a>
   <button class="menu-btn" type="button" popovertarget="menu" aria-label="Menu"><i></i></button>
   <div class="menu" id="menu" popover>
-    <nav aria-label="Menu"><a href="/how-it-works/">How it works</a><a href="/car-photo-backgrounds/">Studio backgrounds</a><a href="/try/">Try your own car</a><a href="/pricing/">Pricing</a><a href="/dealership-photo-checklist/">Photo checklist</a><a href="/support/">Help and support</a></nav>
-    <div class="menu-end"><a class="btn" href="/account.html?new">Sign up your dealership</a><a class="btn ghost" href="/account.html">Sign in</a><p><a href="https://onvergehq.com/contact" data-mail="Frontline AI">Contact us</a></p></div>
+    <nav aria-label="Menu"><a href="/features/">Features</a><a href="/how-it-works/">How it works</a><a href="/car-photo-backgrounds/">Studio backgrounds</a><a href="/pricing/">Pricing</a><a href="/try/">Try a photo free</a><a href="/dealership-photo-checklist/">Photo checklist</a><a href="/support/">Help and support</a></nav>
+    <div class="menu-end"><a class="btn" href="/demo/">Get a free demo</a><a class="btn ghost" href="/account.html">Sign in</a><p><a href="https://onvergehq.com/contact" data-mail="Frontline AI">Contact us</a></p></div>
   </div>
 </div></header>
 
@@ -116,9 +169,9 @@
 <section class="hero"><div class="wrap wide">
   <div class="hero-copy">
     <h1>Lose the lot.<br>Keep the car<i>.</i></h1>
-    <p class="lead">Frontline AI is a car photography app for dealerships. Shoot the car on your lot with an iPhone. Get it back in a high-end photo studio, every angle, every time. No booth to buy.</p>
-    <div class="cta"><a class="btn" href="https://onvergehq.com/contact" data-mail="Frontline AI demo" data-body="Dealership:|Phone:|Cars per month:|Best time to call:">Book a demo</a><a class="btn ghost" href="/try/">Try your own car</a></div>
-    <p class="fine">iPhone beta · iOS 18+ · <a href="https://onvergehq.com/contact" data-mail="Frontline AI dealership beta">Ask about access</a></p>
+    <p class="lead">Frontline AI is the car photo app for dealerships. Your team shoots each car on an iPhone, guided shot by shot, and gets it back in a high-end photo studio. Less time in the lot, and no booth to build.</p>
+    <div class="cta"><a class="btn" href="/demo/">Get a free demo</a><a class="btn ghost" href="/try/">Try a photo free</a></div>
+    <p class="fine">From $79 a month. No contract. Free setup and training.</p>
   </div>
   <div class="stage compare" id="stage" style="--p:0%" data-room="grey">
     <img class="room on" data-room="grey" fetchpriority="high" src="/img/suv-angle-grey.webp" srcset="/img/suv-angle-grey-900.webp 900w, /img/suv-angle-grey.webp 1800w" sizes="(min-width: 1500px) 1440px, calc(100vw - 40px)" width="1800" height="1182" alt="Silver SUV in the Grey studio">
@@ -131,9 +184,21 @@
   <p>Drag the photo. Pick a studio.</p></div>
 </div></section>
 
+<section id="problems" class="pad"><div class="wrap">
+  <h2>What’s holding up your photos<i>?</i></h2>
+  <div class="problems">
+    <article><h3>Cars sit for days with no photos</h3><p>Shoot each one the day it lands. The set is in order and ready to upload when you’re done. <a href="/get-used-cars-online-faster/">Get cars online faster</a></p></article>
+    <article><h3>The photo company comes once a week</h3><p>Your own team can shoot any day, at a price you can see before you call us. <a href="/dealership-photography-cost/">What dealership photos cost</a></p></article>
+    <article><h3>A photo booth takes money and a bay</h3><p>The studio is in the app. You don’t need lights, a turntable or the floor space. <a href="/dealership-photo-booth/">Photo booth or app</a></p></article>
+    <article><h3>Everyone shoots cars differently</h3><p>An outline on the screen shows where to stand for every outside angle. A new hire works from the same shot list as everyone else. <a href="/features/#camera">See the guided camera</a></p></article>
+    <article><h3>Snow, glare and a crowded lot</h3><p>Shoot the car where it’s parked. Studio takes the lot out of the background, the windows and the mirrors, and the camera warns you about glare and your own shadow. <a href="/car-photo-backgrounds/">See before and after</a></p></article>
+    <article><h3>Nobody knows which cars are done</h3><p>Managers see every car the team shoots on their own iPhone, with who shot it and when. <a href="/features/#team">See it for managers</a></p></article>
+  </div>
+</div></section>
+
 <section id="car" class="pad dark"><div class="wrap">
   <div class="split low"><h2>Walk all the way around it<i>.</i></h2>
-    <div><p class="lead">Eight iPhone photos of one used SUV. Same room and same light, from the first shot to the last.</p>
+    <div><p class="lead">Eight iPhone photos of one used SUV. Same studio from the first shot to the last.</p>
       <div hidden class="switch" role="group" aria-label="Show the photos"><button type="button" data-show="lot" aria-pressed="false">On the lot</button><button type="button" data-show="studio" aria-pressed="true">In the studio</button></div></div></div>
   <div class="spin" id="spin">
     <img class="on" loading="lazy" src="/img/spin-1-studio.webp" width="1400" height="933" alt="The SUV in the studio, front driver side">
@@ -155,7 +220,6 @@
 
 <section class="pad dark closer"><div class="wrap">
   <h2>Inside the car. Down to the tires<i>.</i></h2>
-  <p class="lead">Compare the original on the left with the studio on the right. Look through the glass and under the tire.</p>
   <div class="trio">
     <figure><div class="compare" style="--p:50%"><img loading="lazy" src="/img/seat-studio.webp" width="1000" height="750" alt="Front passenger seat with a studio outside the window"><img loading="lazy" class="lot" src="/img/seat-lot.webp" width="1000" height="750" alt="The same seat with snow and trees outside the window"><span class="line" aria-hidden="true"><b></b></span><input hidden type="range" min="0" max="100" value="50" aria-label="Original share of the interior photo"></div><figcaption>Interiors</figcaption></figure>
     <figure><div class="compare" style="--p:50%"><img loading="lazy" src="/img/wheel-studio.webp" width="1000" height="750" alt="Wheel on a studio floor"><img loading="lazy" class="lot" src="/img/wheel-lot.webp" width="1000" height="750" alt="The same wheel on parking lot pavement"><span class="line" aria-hidden="true"><b></b></span><input type="range" min="0" max="100" value="50" hidden aria-label="Original share of the wheel photo"></div><figcaption>Close-ups</figcaption></figure>
@@ -173,16 +237,11 @@
 </section>
 
 <section class="pad why"><div class="wrap">
-  <h2>Three reasons to bring photos in-house<i>.</i></h2>
-  <ul class="reasons">
-    <li><h3>Every car matches</h3><p>The same angles, the same studio and your logo in the same corner. Your listings look like one dealership.</p></li>
-    <li><h3>No waiting on a photographer</h3><p>Shoot a car as soon as it’s clean, any day of the week. Studio works while you walk to the next one.</p></li>
-    <li><h3>Anyone can do it</h3><p>Sales, detail or a new hire. If they can match an outline, they can shoot your inventory.</p></li>
-  </ul>
-  <div class="step wide">
-    <div><h3>Match the outline. Get the angle.</h3>
+  <div class="step wide" style="margin-top:0">
+    <div><h2>Match the outline. Get the angle<i>.</i></h2>
       <p>Scan the VIN and follow the outline on your screen. The app shows where to stand and says so when the framing is off, while the car is still in front of you.</p>
-      <p class="more"><a href="/how-it-works/">See how it works</a></p></div>
+      <ul><li>46 to 52 guided shots, depending on the car</li><li>One album per car, in listing order, with your logo</li><li>Ready to upload to vAuto or your own listing tool</li></ul>
+      <p class="more"><a href="/how-it-works/">See how it works</a> <a href="/features/">See every feature</a></p></div>
     <div class="phone land"><img loading="lazy" src="/img/app-ghost.webp" width="2000" height="921" alt="The app’s camera with a dashed outline over an SUV, targets on its wheels and a map showing where to stand"></div>
   </div>
 </div></section>
@@ -198,7 +257,7 @@
   <div class="calc" id="delay" hidden>
     <div class="fields">
       <label>Used cars a month<input type="number" id="d-cars" min="1" max="9999" value="60" inputmode="numeric"></label>
-      <label>Days sooner online<input type="number" id="d-days" min="1" max="60" value="1" inputmode="numeric"></label>
+      <label>Days sooner online<input type="number" id="d-days" min="0" max="60" value="1" inputmode="numeric"></label>
       <label>Holding cost per car, per day ($)<input type="number" id="d-cost" min="1" max="999" value="40" inputmode="numeric"></label>
     </div>
     <div class="answer" aria-live="polite" aria-atomic="true">
@@ -210,24 +269,46 @@
   <p class="fine">An estimate from the numbers you enter, not a promise of savings. The starting numbers are only an example. <a href="/pricing/">Compare it with plan prices.</a></p>
 </div></section>
 
+<section id="prices" class="pad dark"><div class="wrap split">
+  <div><h2>Plain prices<i>.</i></h2><p class="lead">No setup fee and no contract. Every plan has the whole iPhone app, one login, and free setup and training. Pro and Max add Frontline Showroom for working at a desk. Each extra login is $30 a month.</p>
+    <div class="cta"><a class="btn" href="/pricing/">Estimate your cost</a></div></div>
+  <div class="tablewrap"><table><thead><tr><th>Plan</th><th>Each month</th><th>Cars included</th><th>Each extra car</th></tr></thead><tbody>
+    <tr><th>Basic</th><td>$79</td><td>8</td><td>$10</td></tr><tr><th>Pro</th><td>$249</td><td>50</td><td>$5</td></tr><tr><th>Max</th><td>$599</td><td>175</td><td>$3.50</td></tr></tbody></table>
+    <p class="fine">US dollars, before tax.</p></div>
+</div></section>
+
 <section class="yellow pad"><div class="wrap split">
   <h2>You get the final say.</h2>
-  <p>Studio can change details of the car when it places it in the booth. Check the trim, badges, wheels, paint, plates and any damage against the original. For interiors and close-ups, the car stays as you shot it. Approve the edit, redo it or keep your photo.</p>
+  <p>Studio can change details of the car when it swaps out the lot. Check the trim, badges, wheels, paint, mileage, plates and any damage against the original. Then approve the photo, redo it or keep the one you shot.</p>
 </div></section>
 
 <section class="pad"><div class="wrap split dealer-questions">
-  <h2>Before your first car<i>.</i></h2>
-  <div class="faq">
-    <details><summary>Which photos should our team take?</summary><p>Start with eight angles around the car, then capture the wheels, wear, seats, dash and cargo space. Use the <a href="/dealership-photo-checklist/">printable dealership photo checklist</a> on your next trade-in.</p></details>
-    <details><summary>Can we add our dealership logo?</summary><p>Yes. Add it once in Settings on each iPhone. Frontline puts it in the top right corner when you save to Photos. Your originals stay clean.</p></details>
-    <details><summary>How do we upload to vAuto?</summary><p>Save one album per car, then select the photos in vAuto Provision. Your team controls the upload. <a href="/how-it-works/#vauto">See the steps for vAuto.</a></p></details>
-    <details><summary>What does a dealership plan cost?</summary><p>Basic is $79 a month for 8 cars, made for small lots. Pro is $249 for 50 cars. Max is $599 for 175 cars. Every plan includes one login, free setup and training. Each extra sales associate is $30 a month. <a href="/pricing/#estimate">Estimate the cost for your volume.</a></p></details>
-    <details><summary>How do we get the iPhone app?</summary><p>Frontline AI is in beta through TestFlight on iOS 18 or later. <a href="https://onvergehq.com/contact" data-mail="Frontline AI dealership beta">Ask about beta access</a> for your dealership before choosing a paid plan.</p></details>
+  <h2>What dealers ask<i>.</i></h2>
+  <div class="qa">
+    <div><h3>What is Frontline AI?</h3><p>An iPhone app for taking car photos at a dealership. It guides each shot, puts the car in a White, Grey or Dark studio, and saves the set in listing order with your logo. Brow Industries LLC makes it for dealerships across the United States.</p></div>
+    <div><h3>Do we need to buy equipment?</h3><p>No. You need an iPhone with iOS 18 or later. The app is in beta, so we send you the install link after your demo.</p></div>
+    <div><h3>Does it work with vAuto?</h3><p>Yes, by hand. The app saves one album per car and your team uploads it to vAuto Provision. Any tool that takes photos from an iPhone works the same way. <a href="/how-it-works/#vauto">See the steps.</a></p></div>
+    <div><h3>Is it only for big dealerships?</h3><p>No. Basic is made for small lots that add a few cars a month. <a href="/used-car-lots/">See it for small lots.</a></p></div>
+    <div><h3>Which photos should we take?</h3><p>Start with eight angles around the car, then wheels, wear, seats, dash and cargo. <a href="/dealership-photo-checklist/">Print our free checklist.</a></p></div>
   </div>
 </div></section>
-<section class="end"><div class="wrap">
-  <h2>Put your next car in the booth<i>.</i></h2>
-  <div class="cta"><a class="btn" href="https://onvergehq.com/contact" data-mail="Frontline AI demo" data-body="Dealership:|Phone:|Cars per month:|Best time to call:">Book a demo</a><a class="btn ghost" href="/account.html?new">Sign up your dealership</a></div>
+
+<section id="demo" class="pad dark"><div class="wrap split demo-split">
+  <div><h2>See it on your own car<i>.</i></h2>
+    <p class="lead">Ask for a free demo. We come to your dealership, take one of your cars from the lot to a finished studio set, and answer your questions. No card and no contract.</p>
+    <p class="more"><a href="/try/">Or try one photo by yourself</a></p></div>
+  <div><form class="form demo-form" hidden>
+      <label>Your name<input name="name" autocomplete="name" required maxlength="80"></label>
+      <label>Dealership<input name="store" autocomplete="organization" required maxlength="120"></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label><span>Phone <small>optional</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label><span>Cars you add a month <small>optional</small></span><select name="cars"><option value="">Choose one</option><option>1 to 8</option><option>9 to 24</option><option>25 to 119</option><option>120 or more</option></select></label>
+      <div class="human"></div>
+      <button class="btn" type="submit">Get my free demo</button>
+      <p class="status" role="status" aria-live="polite"></p>
+      <p class="tiny">We use this to reply about Frontline AI. <a href="/privacy/">Privacy policy</a>. Rather write? <a href="https://onvergehq.com/contact" data-mail="Frontline AI demo" data-body="Dealership:|Phone:|Cars per month:|Best time to call:">Email us.</a></p>
+    </form>
+    <p class="demo-plain"><a class="btn" href="https://onvergehq.com/contact">Ask for a free demo</a></p></div>
 </div></section>
 </main>
 
@@ -235,13 +316,13 @@
   <div class="foot-top">
     <div class="foot-brand">
       <a href="/" aria-label="Frontline AI home" aria-current="page"><img src="/img/lockup-dark.svg" alt="Frontline AI" width="685" height="100"></a>
-      <p>Studio-quality vehicle photography for dealerships, shot on iPhone.</p>
-      <a class="btn small" href="/account.html?new">Sign up your dealership</a>
+      <p>The iPhone car photo app for dealerships across the United States.</p>
+      <a class="btn small" href="/demo/">Get a free demo</a>
     </div>
     <nav class="foot-cols" aria-label="Footer">
-      <div><h2>Product</h2><ul><li><a href="/how-it-works/">How it works</a></li><li><a href="/try/">Try your own car</a></li><li><a href="/car-photo-backgrounds/">Studio backgrounds</a></li><li><a href="/pricing/">Pricing</a></li></ul></div>
-      <div><h2>Resources</h2><ul><li><a href="/dealership-photo-checklist/">Photo checklist</a></li><li><a href="/how-it-works/#vauto">Upload to vAuto</a></li><li><a href="/support/">Help and support</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="https://browindustries.dev/">BROW Industries</a></li><li><a href="https://onvergehq.com/contact">Contact us</a></li><li><a href="/account.html">Dealer sign in</a></li></ul></div>
+      <div><h2>Product</h2><ul><li><a href="/features/">Features</a></li><li><a href="/how-it-works/">How it works</a></li><li><a href="/car-photo-backgrounds/">Studio backgrounds</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/used-car-lots/">For small lots</a></li><li><a href="/try/">Try a photo free</a></li></ul></div>
+      <div><h2>Guides</h2><ul><li><a href="/get-used-cars-online-faster/">Get cars online faster</a></li><li><a href="/dealership-photography-cost/">What photos cost</a></li><li><a href="/dealership-photo-booth/">Photo booth or app</a></li><li><a href="/how-many-car-photos/">How many photos to post</a></li><li><a href="/dealership-photo-checklist/">Photo checklist</a></li><li><a href="/how-it-works/#vauto">Upload to vAuto</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/support/">Help and support</a></li><li><a href="https://onvergehq.com/contact" data-mail="Frontline AI">Contact us</a></li><li><a href="/account.html?new">Sign up</a></li><li><a href="/account.html">Dealer sign in</a></li><li><a href="https://browindustries.dev/">BROW Industries</a></li></ul></div>
     </nav>
   </div>
   <p class="foot-note">Studio photos on this site were made with Frontline AI from photos taken on a real lot. vAuto and Provision are trademarks of Cox Automotive. Frontline AI is not affiliated with or endorsed by Cox Automotive.</p>
@@ -262,6 +343,7 @@
 })();
 </script>
 <script src="/studio.js" defer></script>
+<script src="/demo.js" defer></script>
 <script src="/contact.js" defer></script>
 <script src="/consent.js" defer></script>
 </body>

@@ -13,6 +13,11 @@
 
 `/admin` (`admin.html`, `admin.js`, `admin.css`) shows the owner every account, its team and recent activity. It is not linked from anywhere. The app's server decides who may see it (`docs/admin.md` in the app's repo); the page holds no data of its own. Cars are listed by name, never with photos.
 
+- [Features](features/index.html), [small lots](used-car-lots/index.html) and the guides each answer one question dealers search for. Keep it to a few strong pages: no city pages, and no second page for the same question.
+- [Free demo](demo/index.html) and the home page share one form. It posts to `/v1/demo/request` on the app's server, which saves the request and emails the owner.
+
+The header, footer and demo form live in `partials/`. Change them there and run `python3 partials/stamp.py`. Numbers from other companies carry a link and a year. Don't claim to be the cheapest or the only one.
+
 ## Check changes
 
 Run `python3 tests/check_site.py` from the repo root. It checks the sitemap, local links, fragment targets, page metadata and images without running JavaScript. If you add a public page, link to it in the navigation and update both `sitemap.xml` and `llms.txt`. The account and error pages stay out of the sitemap and use `noindex`.
@@ -38,7 +43,7 @@ npx wrangler@4.176.0 deploy --config cloudflare/redirect.toml --dry-run
 
 With owner approval, deploy the main Worker with `npx wrangler@4.176.0 deploy`. Deploy the second Worker with `npx wrangler@4.176.0 deploy --config cloudflare/redirect.toml` when setting up the domains or changing redirect behavior. These commands update the zone routes (`frontlinestudiousa.com/*` and `www`/HTTP redirects) as well as the code. The apex and `www` DNS records stay proxied (orange cloud) in Cloudflare, because Cloudflare refuses Custom Domains while the old GitHub Pages records exist. Use the Cloudflare account that owns the zone.
 
-Run `python3 tests/check_hosting.py` after deployment. It checks files, account URLs, the custom 404 and redirects without signing in. For a staging deployment, pass `--host` followed by its hostname.
+Run `python3 tests/check_hosting.py` after deployment, then `python3 cloudflare/indexnow.py` so Bing hears about changed pages. It checks files, account URLs, the custom 404 and redirects without signing in. For a staging deployment, pass `--host` followed by its hostname.
 
 Keep the GitHub Pages configuration available during cutover. For an asset regression, roll back to the prior version in Cloudflare. To revert hosting entirely, remove the Worker routes, turn the proxy off, and restore the recorded GitHub Pages DNS records while the Pages site and certificate are still available.
 
